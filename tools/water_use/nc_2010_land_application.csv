@@ -1,0 +1,253 @@
+permit,name,type,acres,gallons_a_year
+WQ0000165,Sands Villas WWTF,High-Rate,0.36,3600182
+WQ0000185,Ocean Sands,High-Rate,1.8,51563139
+WQ0000193,Village of Bald Head Island WWTF,WW Irrigation,1.7,22747194
+WQ0000224,Point Emerald Villas WWTF,High-Rate,0.18,3537969
+WQ0000265,Washington Correctional Center,WW Irrigation,23.0,1535141
+WQ0000267,Gates Correctional Center #4130,WW Irrigation,7.0,2264776
+WQ0000426,Nor-Am,WW Irrigation,2.3,407318
+WQ0000484,Mountaire Farms Processing Plant,WW Irrigation,496.61,715340479
+WQ0000485,Carolina by Products - Rose Hill Processing Facility,WW Irrigation,70.44,26473043
+WQ0000488,Jordan Lake SRA - Vista Point,WW Irrigation,1.6,394932
+WQ0000550,Currituck County Detention Center,WW Irrigation,6.9,2527548
+WQ0000579,Pepsi Cola Bottling-Midland D,WW Irrigation,2.51,74291
+WQ0000633,Town of Candor WWTP,WW Irrigation,42.0,31218739
+WQ0000731,Lake Toxaway Co-Golf Course,WW Irrigation,20.84,4758800
+WQ0000777,Aulander Town-WWTP/Spray Fac,WW Irrigation,73.0,53162306
+WQ0000795,Surf City WWTF,WW Irrigation,88.42,153759778
+WQ0000798,Shallotte WWTF,WW Irrigation,121.2,20796402
+WQ0000819,Plantation Harbor,WW Irrigation,23.92,3585408
+WQ0000884,Mt Olive Turkey Processing Facility,WW Irrigation,483.18,464762560
+WQ0000889,PCS Phosphate Co-Onsite Fac,High-Rate,0.45,4262415
+WQ0000910,The Village at Nags Head,High-Rate,0.87,5818485
+WQ0000948,Jackson Town-Spray/Res &Bus,WW Irrigation,62.92,52053353
+WQ0000957,Valley Protein Inc-Wadesboro,WW Irrigation,103.85,41519361
+WQ0000961,Davie County Storage Facility,WW Irrigation,3.0,202028
+WQ0000986, ,High-Rate,0.26,368596
+WQ0001077,Innospec Performance Chemicals U.S. Co.,WW Irrigation,10.21,1736375
+WQ0001173,"Prestage Foods, Inc.",WW Irrigation,145.0,160674841
+WQ0001189,Rollingview Marina,WW Irrigation,1.45,72132
+WQ0001203,Ponderosa Subdivision Wastewater Spray Irrigation,WW Irrigation,7.36,2893524
+WQ0001284,Town of Conway WWTP,WW Irrigation,15.89,43757782
+WQ0001536,"Perdue Grain and Oilseed, LLC",WW Irrigation,23.47,14102708
+WQ0001602,Town of Winton WWTP,WW Irrigation,107.64,111272445
+WQ0001755,Townsends Processing Facility,WW Irrigation,89.1,40080253
+WQ0001817,Albermarle Plantation,WW Irrigation,22.91,28987561
+WQ0001868,Severn Town-WWTF/Spray Sys,WW Irrigation,13.3,15955668
+WQ0002001,Waters Edge POA-Spray Systm,WW Irrigation,7.0,2847398
+WQ0002004,Bass Farms Inc-Bass Fms Saus,WW Irrigation,5.93,773707
+WQ0002005,Rose Hill Fresh / IQF Chicken Processing Plant,WW Irrigation,175.14,108659065
+WQ0002012,Georgia-Pacific Chemicals LLC,WW Irrigation,7.56,5389179
+WQ0002015,Oak Hill Fellowship Ctr-Camp/,WW Irrigation,1.07,74672
+WQ0002042,Clarion Hotel-Nags Head Beach,High-Rate,0.06,1091839
+WQ0002052,Milliken Incorporated-Golden Valley,WW Irrigation,12.25,4627022
+WQ0002056,Gatlin-Ramsey Mobile Home Park WWTF,WW Irrigation,18.6,3407200
+WQ0002075,Enterprise Rendering Company WWTF,WW Irrigation,33.7,2887153
+WQ0002096,Pinewood Manor Rest Home- Spr,WW Irrigation,7.87,2963420
+WQ0002121,Sandling Beach - Falls Lake State Recreation Area,WW Irrigation,10.0,658899
+WQ0002128,Pebble Beach Condos WWTF,High-Rate,0.18,5628061
+WQ0002161,Carolina Friends School-Cfs,WW Irrigation,0.8,308473
+WQ0002204,Morrison Correctional Institution,WW Irrigation,17.08,24797142
+WQ0002284,Kinnakeet Shores,High-Rate,0.85,51471
+WQ0002314,Windward Dunes WWTF,High-Rate,0.12,1090446
+WQ0002410,Key Gilbert-Key Packing,WW Irrigation,1.4,181488
+WQ0002428,Townsends Hatchery,WW Irrigation,13.24,1577550
+WQ0002503,Frit Car - Bridgeton Facility,WW Irrigation,1.1,18818
+WQ0002519,Holiday Island Poa-WWTP/Campg,WW Irrigation,0.57,1265544
+WQ0002520,Town of Bath Wastewater Reclamation Facility,WW Irrigation,39.21,10497487
+WQ0002560,Bailey Wastewater Treatment Plant,WW Irrigation,12.94,24056808
+WQ0002571,Village Oak Mobile Home Park WWTF,WW Irrigation,1.23,1383085
+WQ0002621,Salemburg Town-Spray Irr/WWT,WW Irrigation,16.0,16478360
+WQ0002638,Town of Angier Wastewater Irrigation System,WW Irrigation,22.03,12120481
+WQ0002648, ,WW Irrigation,40.0,4094866
+WQ0002665,Jordan Lake SRA - Parkers Creek,WW Irrigation,24.6,1890427
+WQ0002708,Wrenn Road Spray Irrigation Facility,WW Irrigation,232.83,34761764
+WQ0002715,Perdue Farms Inc-Eagle Sprin,WW Irrigation,5.2,1498156
+WQ0002766,Town of Gibson WWTP,WW Irrigation,17.8,29701520
+WQ0002806,Novozymes North America Inc - Franklin County,WW Irrigation,786.9,228907750
+WQ0002829,KDHWWTP,High-Rate,2.89,57463885
+WQ0002838,Deerhurst Mobile Home Park,WW Irrigation,11.47,12638206
+WQ0002844,Triangle Brick Company - South Plant,WW Irrigation,0.75,31567
+WQ0002848,Ball's Landromat-Spray Irrig,WW Irrigation,2.0,51430
+WQ0002857,Matkins Meat Processors Inc-,WW Irrigation,3.0,39102
+WQ0002927,Bonsal Chip Mill,WW Irrigation,0.42,52690
+WQ0002994,Carolina Lakes WWTF,WW Irrigation,70.43,94195245
+WQ0003044,Dunescape Villas WWTF,High-Rate,0.24,2519511
+WQ0003067,Ocean Bay Villas & Ocean Glen Condos,High-Rate,0.14,681369
+WQ0003090,Liberty Town-Land Appl Epa,WW Irrigation,158.3,132091914
+WQ0003271,Hestron Park WWTF,High-Rate,0.36,15079192
+WQ0003298,Leesville Rd Baptist Church Surface Irrigation System,WW Irrigation,0.5,10319
+WQ0003299,Seaboard Town-WWTF/Spray,WW Irrigation,35.1,29549755
+WQ0003396,Uniboard USA LLC,WW Irrigation,39.49,1283065
+WQ0003405,Elm City Spray Irrigation WWTP,WW Irrigation,67.42,53588723
+WQ0003418,Triangle Brick Co-Indust/WWTP,WW Irrigation,0.78,2082375
+WQ0003437,Queens Court WWTF,High-Rate,0.06,1321358
+WQ0003626,Maxton Plant and Silgan Can Company WWTP,WW Irrigation,448.02,765108237
+WQ0003661,Faison WWTF,WW Irrigation,64.31,55073622
+WQ0003687,Gold Hill Airpk Hoa-Gold Hill,WW Irrigation,4.89,310716
+WQ0003717,Parks Family Meats WWTF,WW Irrigation,0.2,15206
+WQ0003823,"Wilson, NC Processing Facility",WW Irrigation,85.35,16711526
+WQ0003885,Ahoskie Town-WWTP/Spray,WW Irrigation,203.93,242679632
+WQ0004059,Atlantic Station WWTF,High-Rate,0.26,7731657
+WQ0004075,Pender Packing WWTF,WW Irrigation,1.45,362007
+WQ0004115,Champion Hills,WW Irrigation,49.97,5362007
+WQ0004122,Jordan Lake SRA - Poplar Point,WW Irrigation,29.8,2719801
+WQ0004230,A Place at the Beach III WWTP,High-Rate,0.18,7188288
+WQ0004240,Bogue Airfield WWTF,WW Irrigation,4.0,3388311
+WQ0004268,"Allens, Inc. - Plant #7",WW Irrigation,66.77,30321151
+WQ0004270,AB Carter Incorporated-A B Carter,WW Irrigation,2.0,225923
+WQ0004327,Triangle Brick Co-Merry Oaks,WW Irrigation,2.4,276974
+WQ0004332,Edenton Town-WWTF/Sids,WW Irrigation,228.76,241453541
+WQ0004410,Granville Family Park Incorporated,WW Irrigation,26.7,16937922
+WQ0004438,S T Wooten Corporation - New Bern,WW Irrigation,0.45,139895
+WQ0004502,Hillsborough Church Of Christ,WW Irrigation,2.3,39347
+WQ0004508,Emerson Waldorf School-Ew Sch,WW Irrigation,2.0,385591
+WQ0004696,Carolina Village,WW Irrigation,11.87,6657428
+WQ0004750,Person Co Boe-Oak Lane Elem,WW Irrigation,4.0,464881
+WQ0004751,Colonial Pipeline Co-Char Del,WW Irrigation,0.5,33808
+WQ0004797,"Clement Pappas NC, Inc",WW Irrigation,50.49,19469052
+WQ0004888,Chatham Co Boe-Silk Hope Elem,WW Irrigation,2.2,338722
+WQ0004910,Town of Woodland WWTF,WW Irrigation,58.3,20184461
+WQ0004967,Alljuice Food & Beverage,WW Irrigation,7.05,4885490
+WQ0004972,Forest Lake Preserve,WW Irrigation,9.0,1265933
+WQ0004988,Jordan Lake SRA - Seaforth,WW Irrigation,4.74,423460
+WQ0005134,Wake Co Wildlife Club-Coley,WW Irrigation,0.39,23192
+WQ0005150,North End Elementary,WW Irrigation,2.86,261659
+WQ0005173,Cape Royall Dolphin WWTF,High-Rate,0.24,2789342
+WQ0005192,Murfreesboro Hatchery #5,WW Irrigation,4.7,516882
+WQ0005233,Enlisted Mens Barracks - Atlantic Airfield WWTF,WW Irrigation,1.0,123280
+WQ0005247,Rollingview State Recreation Area,WW Irrigation,7.1,1918026
+WQ0005279,Bingham Woods Mhp-Bingham Wds,WW Irrigation,10.7,307984
+WQ0005426,Holly Point Recreation Area,WW Irrigation,2.8,600006
+WQ0005555,"Elkin, NC Oriented Strand Board Manufacturing",WW Irrigation,20.4,2978851
+WQ0005614,Dunbar Foods Corporation,WW Irrigation,60.0,9038874
+WQ0005681,Gold Kist Incorporated-Staley Hatchery & Feed Mill,WW Irrigation,5.2,3009021
+WQ0005721,Pink Hill Town WWTP,WW Irrigation,55.16,47174110
+WQ0005849,Pluris North Topsail WWTF,High-Rate,153.02,148680816
+WQ0005910,Avoca Farms - Merry Hill,WW Irrigation,36.5,6791775
+WQ0006058,Perdue Farms Incorporated-Hatchery#9,WW Irrigation,5.0,2431666
+WQ0006131,Hyde Co Boe-Mattamuskeet Imp,WW Irrigation,8.6,1945969
+WQ0006254,Corolla Light WWTP #1,High-Rate,0.9,31214381
+WQ0006317,Greensboro Junction,WW Irrigation,3.69,46579
+WQ0006785,Murfreesboro Town-WWT Plant,WW Irrigation,109.9,143888892
+WQ0006863,Genesis Condos WWTF,High-Rate,0.06,1298620
+WQ0006932,"Professional Laboratory & Research Services, Inc.",WW Irrigation,5.63,1632980
+WQ0006941,Stoney Creek Elementary,WW Irrigation,3.12,363455
+WQ0006946,Reed Gold Mine,WW Irrigation,2.12,175292
+WQ0007026,Sanford Health and Rehabilitation,WW Irrigation,8.0,2226651
+WQ0007102,Wake Co Boe-East Wake Middle,WW Irrigation,2.7,587334
+WQ0007103,Sound Of The Sea Condominiums WWTF,High-Rate,0.14,2028632
+WQ0007143,YMCA/Raleigh-Sea Gull Camp,WW Irrigation,5.37,4234570
+WQ0007144,YMCA/Raleigh-Seafarer Camp,WW Irrigation,18.0,9370184
+WQ0007217,Piney Island (BT-11) WWTF,WW Irrigation,1.44,129819
+WQ0007240,"Martin's Abattoir & Wholesale Meats, Inc.",WW Irrigation,76.42,5401958
+WQ0007256,Baycliff,High-Rate,0.05,2788058
+WQ0007283,Pollocksville Town-WWTP/WWCS,WW Irrigation,26.7,23342993
+WQ0007345,Ready Mixed Concrete Company,WW Irrigation,0.31,7744
+WQ0007396,Prestage Farms Hatchery,WW Irrigation,3.0,6512955
+WQ0007507,Pasquotank Co-Industrial Pk,WW Irrigation,52.94,46511935
+WQ0007521,"Goldsboro Hog Farms,Inc. Livestock Truckwash",WW Irrigation,10.81,2540343
+WQ0008489,NC Prison Facility at Piney Woods,WW Irrigation,86.9,32803885
+WQ0008500,C. G. White Elementary School,WW Irrigation,2.3,442430
+WQ0009098,James Rest Home,WW Irrigation,3.2,709487
+WQ0009267,Jacksonville WWTF,WW Irrigation,2331.67,1457961663
+WQ0009589,Chatham Co-Jordan Lake WTP,WW Irrigation,0.24,40275
+WQ0009772,Monteray Shores,High-Rate,0.36,2690179
+WQ0009826,Dobson Hatchery Spray Irrigation System,WW Irrigation,1.5,1540056
+WQ0009849,Badin Lake Recreation Area,WW Irrigation,2.5,271679
+WQ0009946,Askewville Elementary Surface Irrigation,WW Irrigation,2.7,291653
+WQ0010034,Acre Station Meat Farm-Huettmann,WW Irrigation,9.03,2328079
+WQ0010657,Badin Shores Resort,WW Irrigation,14.7,7804305
+WQ0010878,West Campus,WW Irrigation,12.0,4235575
+WQ0011119,Town of Colerain WWTP,WW Irrigation,49.5,19637844
+WQ0011313,Peppertree Resort WWTF,High-Rate,0.3,9712352
+WQ0011360,"Murphy-Brown, LLC - Tarheel Trailer Sanitation",WW Irrigation,30.5,4028197
+WQ0011655,E Carolina Council/Boy Scout,WW Irrigation,6.95,597495
+WQ0011928,Olde Sycamore WWTP,WW Irrigation,163.48,15735850
+WQ0012690,Mt Mitchell State Park,WW Irrigation,0.44,31404
+WQ0012694,East Campus,WW Irrigation,6.0,340018
+WQ0012696,Pamlico River Ferry Terminal,WW Irrigation,0.5,86826
+WQ0012709,Wells Pork & Beef Products WWTF,WW Irrigation,3.65,275535
+WQ0012796,Lakeview Packing Company Inc,WW Irrigation,9.34,1951054
+WQ0012901,"Bailey Foods, LLC",WW Irrigation,2.28,765230
+WQ0012948,Pisgah Center for Wildlife Education,WW Irrigation,1.93,872051
+WQ0013027,Sea Isle Plantation North WWTF,High-Rate,0.18,1433966
+WQ0013181,South Topsail Elementary School WWTF,WW Irrigation,3.12,363580
+WQ0013348,Bay River MSD-Pamlico Reg Fac,WW Irrigation,158.19,156637227
+WQ0013502,Tower Apartments,WW Irrigation,0.08,81175
+WQ0013808,Summerfield Shopping Center,WW Irrigation,1.65,1160954
+WQ0013921,Rainbow Trailer Wash,WW Irrigation,28.64,703761
+WQ0013948,Frame Brick Inc-Rowan,WW Irrigation,0.32,24678
+WQ0014046,Stovall Town-Sewer System,WW Irrigation,34.71,9506284
+WQ0014091,White Oak Truck Wash,WW Irrigation,22.42,5980870
+WQ0014247,Register Truck & Trailer Wash,WW Irrigation,18.13,3288680
+WQ0014391,Builders First Source,WW Irrigation,1.52,777200
+WQ0014550,Camp Don Lee-Arapahoe WWTP De,High-Rate,1.8,1998228
+WQ0014565,"Sanford, NC Poultry Processing Plant",WW Irrigation,78.3,49503928
+WQ0014756,Trinity American Corp-Randolp,WW Irrigation,1.5,115490
+WQ0014785,Sampson Co Boe-Midway Middle,WW Irrigation,0.87,304044
+WQ0014928,Highway 97 Truckwash,WW Irrigation,8.25,489042
+WQ0015010,TDM Truck Wash,WW Irrigation,2.0,173787
+WQ0015030,L L Parks Livestock Inc - Delway Site,WW Irrigation,13.61,6238339
+WQ0015053,Moyock Commons,WW Irrigation,1.26,3304387
+WQ0015393,Lee's Long Term Care Facility,WW Irrigation,1.8,1581192
+WQ0015491,Caraway Speedway,WW Irrigation,1.96,33413
+WQ0015515,Bear Pen Village,WW Irrigation,6.0,537638
+WQ0015587,Harpers Crossroads Seafood Restaurant,WW Irrigation,2.2,114700
+WQ0016053,Prestage Farms Inc-Truck Wash,WW Irrigation,7.94,4243367
+WQ0016165, ,WW Irrigation,3.84,3207421
+WQ0016167,Southern Produce Washwater System,WW Irrigation,11.69,1584735
+WQ0016376,S & J Villari Livestock Processing Facility - Warsaw,WW Irrigation,39.11,14603151
+WQ0017824,Uwharrie Middle School,WW Irrigation,5.93,690197
+WQ0017912,Central NC Bsa-Camp Barnhardt,WW Irrigation,6.0,78204
+WQ0018173,Montessori School Of Raleigh,WW Irrigation,0.52,100818
+WQ0018420,Ocean Club WWTF,High-Rate,1.93,10632541
+WQ0018497,Union Co Boe-Fairview Elem,WW Irrigation,6.04,1312058
+WQ0018708,Lake Creek Corp-Baytree Lakes,WW Irrigation,5.08,13379442
+WQ0018992,Southwinds Condos WWTF,High-Rate,0.26,4834276
+WQ0019095,Colfax Furniture,WW Irrigation,0.39,33146
+WQ0019573,Rogers Grove Baptist Church,WW Irrigation,0.26,19345
+WQ0019665,Swan Quarter Sd-Swan Quarter,WW Irrigation,55.49,35967109
+WQ0019704,Old Chatham Golf Club-Old CHA,WW Irrigation,4.1,2140925
+WQ0019754,Luck Stone-Pittsboro Plant - Domestic Wastewater,WW Irrigation,0.17,69520
+WQ0019782,YMCA Camp Weaver,WW Irrigation,1.64,576578
+WQ0019907,Holly Ridge WWTF,WW Irrigation,93.42,41837907
+WQ0020084,The Villas Condominums,High-Rate,0.08,1610361
+WQ0020543,KOA Campground WWTF,WW Irrigation,1.72,210641
+WQ0020881,Lake Norman State Park Swim Beach,WW Irrigation,3.44,555794
+WQ0020926,Warren County Transfer Station,WW Irrigation,1.8,110464
+WQ0021204,N. Chatham Vol. Fire Department - Hwy 64,WW Irrigation,0.15,15763
+WQ0021311,Bladenboro Wastewater Treatment Plant,WW Irrigation,47.62,5680275
+WQ0021352,Westmoore Family Restauant,WW Irrigation,1.54,643573
+WQ0021950,Clegg's Chapel Drip WWTS,WW Irrigation,0.53,113551
+WQ0022052,Hampstead Pines Subdivision WWTF,WW Irrigation,3.82,3494643
+WQ0022384,Contentnea Sewerage District WWTP,WW Irrigation,25.86,1387507
+WQ0022523,H&T Truck Wash,WW Irrigation,2.55,461210
+WQ0022785,Lattisville Grove Baptist Church,WW Irrigation,1.04,137249
+WQ0023203,Rich Square WWTP,WW Irrigation,2.81,323527
+WQ0023310,Warsaw Sanitation Trailer Wash Facility,WW Irrigation,33.19,2818521
+WQ0023511,Woodland Heights Elementary School,WW Irrigation,3.52,382941
+WQ0023634,Waterside Villages,WW Irrigation,8.35,6867902
+WQ0023693,West Brunswick Regional WWTF,High-Rate,748.86,250713895
+WQ0023896,UNC-CH Bingham Facility,WW Irrigation,2.12,38570
+WQ0024003,Harvey Pt Defense Fac,WW Irrigation,5.24,4867333
+WQ0024053,CTS Rocky Point Facility,WW Irrigation,1.32,82800
+WQ0024461,White Cross Fire Department,WW Irrigation,0.15,74498
+WQ0024508,Carolina Research Center,WW Irrigation,16.0,438813
+WQ0024577,Sutton's Rest Home,WW Irrigation,4.0,53244
+WQ0028562,North Harnett Regional WWTP,WW Irrigation,7.82,3397544
+WQ0028749,Louisiana-Pacific OSB Facility,WW Irrigation,2.5,60418
+WQ0028860,American Soil and Mulch,WW Irrigation,0.1,23516
+WQ0029168,Camp Durant WWTF,WW Irrigation,13.01,1773482
+WQ0029195,Bradford Crossing Shopping Center,WW Irrigation,2.23,352147
+WQ0029635,Sunset Pointe Residential Subdivision,WW Irrigation,12.6,612030
+WQ0030190,Laurinburg Truckwash,WW Irrigation,9.47,6595228
+WQ0030245,Rosman WWTP,WW Irrigation,5.81,1323660
+WQ0030304,Dogwood Veterinary Hospital,WW Irrigation,0.35,68904
+WQ0031030,Currituck County BOE – North Elementary,WW Irrigation,2.01,345492
+WQ0031070,Cape Point RV Park WWTF,WW Irrigation,0.23,292339
+WQ0031717,Talley Pointe,WW Irrigation,0.81,23095
+WQ0032016,Rose Hill Plantation,WW Irrigation,6.02,109169
+WQ0032930,New Topsail School Complex WWTF,WW Irrigation,3.79,2162344
+WQ0033677,Morganton Hatchery,WW Irrigation,4.21,2176310
+WQ0033804,Deerborne Cottages,WW Irrigation,0.8,605

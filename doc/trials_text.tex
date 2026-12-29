@@ -1,0 +1,19 @@
+Two watersheds were built and run with the windows alone, one in QGIS 3.44 and one in a development version of QGIS 4 from the installed plugin. Nothing in them was calibrated.
+\begin{table}[H]\centering\small\caption{Two trials of the guided setup}\begin{tabular}{>{\raggedright}p{1.7in}>{\raggedright}p{2.1in}>{\raggedright\arraybackslash}p{2.1in}}\toprule &A small stream, Coastal Plain, N.C.&Coweeta Creek, Blue Ridge, N.C.\\\midrule
+Elevation&lidar, read on 3 m cells&lidar, read on 3 m cells\\
+Watershed&15.43 km$^2$; an earlier outline has 16.17&18.46 km$^2$; the USGS basin has 18.60\\
+Soils, geology&SSURGO, USGS framework&POLARIS, State Geologic Map Compilation\\
+Dates&1--30 September 2025&1--31 May 2025\\
+Columns, cells, depth&about 2,100; 21,000; 15 m&about 2,040; 24,500; 45 m\\
+Precipitation, mm&93.5&268.3\\
+Evaporation from wet leaves, mm&4.7&19.7\\
+Evaporation from soil and open water, mm&12.6&18.9\\
+Transpiration, mm&52.9&85.9\\
+Streamflow, mm&3.3&65.7\\
+Gain in surface and soil water, mm&51.7&72.6\\
+Gain in groundwater, mm&$-31.6$&5.6\\
+Balance error, percent&$5\times10^{-5}$&$1\times10^{-6}$\\
+Time of the run, with 1000 days of warm-up&34 s on 2 processes&78 s on 2 threads\\\bottomrule\end{tabular}\end{table}
+\textbf{Streamflow against gauges.} For May 2025 the USGS gauges nearest to Coweeta Creek measured 114 mm (Little Tennessee River near Prentiss, 363 km$^2$) and 124 mm (Cartoogechaye Creek near Franklin, 127 km$^2$). The model gives 66 mm. Its largest daily flow, 140 L/s per km$^2$, is near the 161 and 170 of the gauges, but its smallest, 10 L/s per km$^2$, is less than half of their 25. The basins are larger and differ in rain, so this is a check of size only. It suggests that the model stores too much of the rain in the soil and releases too little groundwater between storms. Calibrate conductivity, depth and plant demand before you use such a model. The Coastal Plain watershed has no gauge.
+
+In the Coweeta trial the water table lay below the base of the model, 45 m deep, in 12 percent of the columns. The maps leave those columns empty. For the Coastal Plain watershed the USGS basin of the river reach, 27.06 km$^2$, ends farther downstream and can't be compared.

@@ -1,0 +1,553 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.75in,right=.75in,top=1.15in,bottom=1in,headheight=.45in,headsep=.2in,footskip=.4in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[sfdefault,lf]{carlito}\usepackage{fancyhdr}\usepackage{amsmath,booktabs,longtable,graphicx,listings,xcolor,caption,array,float}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{20,60,120}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{gray!50},backgroundcolor=\color{gray!6},breaklines=true,aboveskip=8pt,belowskip=8pt}
+\captionsetup{font=small,labelfont=bf}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setcounter{tocdepth}{2}
+% The Eagle Resources letter template (Eagle_Letter_Template_3): first page with the logo and the address, later pages with the name and the page number
+\definecolor{eagle}{RGB}{0,112,192}\renewcommand{\headrulewidth}{0pt}
+\newcommand{\inhead}[3]{\leavevmode\raisebox{#1}[0pt][0pt]{\includegraphics[width=#2]{figures/#3}}}
+\fancypagestyle{later}{\fancyhf{}\fancyhead[R]{\inhead{0pt}{1.056in}{eagle_name.png}}\fancyfoot[R]{\thepage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\inhead{-.05in}{2.31in}{eagle_logo.png}}\fancyfoot[C]{\leavevmode\hbox to 0pt{\hss\raisebox{-.42in}[0pt][0pt]{\parbox[b]{4in}{\centering\itshape\footnotesize\color{eagle}Eagle Resources, P.A.\\215 West Moore Street\\Southport, NC 28461\\\href{mailto:elappala@eagleresources.com}{elappala@eagleresources.com}\\\href{https://www.eagleresources.com}{www.eagleresources.com}}}\hss}}}
+\pagestyle{later}\emergencystretch=5em
+\newcommand{\cd}[1]{\texttt{#1}}
+\newenvironment{items}{\small\begin{longtable}{>{\raggedright\ttfamily\arraybackslash}p{1.35in}>{\raggedright\arraybackslash}p{.95in}>{\raggedright\arraybackslash}p{3.75in}}\toprule\normalfont Item&Default&Meaning\\\midrule\endhead}{\bottomrule\end{longtable}}
+\title{\textcolor{ink}{\textbf{VS3DT Users Manual}}\\[6pt]\large Variably saturated flow and solute transport in one, two and three dimensions\\Program version 1.7, QGIS plugin version 1.9\\Developed from the U.S. Geological Survey programs VS2D and VS2DT}
+\author{Eric Lappala\\Eagle Resources, P.A.}\date{December 2026}
+\begin{document}\maketitle
+\begin{center}\fbox{\parbox{.88\textwidth}{\small VS3DT is a new program. It is not a U.S. Geological Survey release and has had no agency review. It was tested on the problems in sections 10 and 11. Check it on a problem like yours before you rely on it.\\[4pt] Claude, an AI model made by Anthropic, was used to develop and test VS3DT and to prepare this manual.}}\end{center}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/watershed_3d.png}\caption{A watershed in VS3DT: the calibrated model of the Little Pee Dee River, North and South Carolina (1,559 km$^2$, 2,576 Voronoi columns), on September 29, 2024, after the rain of Hurricane Helene. The top shows the saturation of the uppermost 0.1 m of soil, and the sides show the ten layers down to 15 m. The width of the blue lines shows the calculated streamflow, up to 38 m$^3$/s. Where a cell holds more than one stream, its flow is shared by drained area for the drawing, and streams that drain less than 5 km$^2$ are left out. Section \ref{sec:peedee} describes the model.}\label{fig:block}\end{figure}
+\newpage{\setlength{\parskip}{0pt}\small\tableofcontents}\newpage
+
+\section{Introduction}
+VS3DT calculates the movement of water and one solute through soil and aquifers that may be saturated, partly saturated or both. It solves Richards' equation and the advection-dispersion equation on a grid of columns that are rectangular or Voronoi polygons in map view. The layers of both kinds may follow the land surface. Water also runs over the land and down the streams, so a watershed model covers the whole hydrologic cycle, with culverts, irrigation, discharges and withdrawals. The program also calculates dissolved oxygen, nitrate, chloride and BOD in the ground and in streams. The tools and the QGIS plugin build models from public data, calibrate them to streamflow and water quality samples, estimate uncertainty, and run scenarios of weather, crops and land management.
+
+\subsection{Where it comes from}
+VS2D, the flow program, was published by the U.S. Geological Survey (Lappala, Healy and Weeks, 1987). Healy (1990) added solute transport to make VS2DT, and VS2DI later added a graphical interface (Hsieh, Wingle and Healy, 2000). VS3DT was written from the VS2DT 3.3 source. The physical relations of VS2DT are kept: its soil functions, evaporation, root uptake, ponding, seepage faces, sorption and decay. The code around them is new.
+
+\begin{table}[H]\centering\small\caption{VS2DT 3.3 and VS3DT}\begin{tabular}{>{\raggedright}p{1.35in}>{\raggedright}p{2.2in}>{\raggedright\arraybackslash}p{2.5in}}\toprule
+&VS2DT 3.3&VS3DT\\\midrule
+Dimensions&1, 2 or radial&1, 2, 3 or radial\\
+Language&Fortran 77/90, common blocks&Fortran 2018, modules, no common blocks\\
+Unknown&total head&pressure head, mixed (mass-conserving) form\\
+Iteration&Picard with relaxation&Newton with line search, or modified Picard\\
+Matrix solver&strongly implicit procedure&conjugate gradients or BiCGSTAB with multigrid, ILU or line preconditioner\\
+Computers&one core&MPI processes and OpenMP threads\\
+Cells in map view&rectangles&rectangles or Voronoi polygons\\
+Layers&flat&flat, or following the land surface\\
+Soil properties&by class&by class, by zone or cell by cell (POLARIS)\\
+Vegetation&one kind&one kind, or rooting depth and water demand by column\\
+Water on the land&held in ponds or removed&runs over the land and in streams, with snow and wet leaves\\
+Dispersion&2 coefficients&full tensor with 3 dispersivities\\
+Advection&central or upstream&central, upstream or TVD\\
+Input&numbers in fixed order&named items\\\bottomrule\end{tabular}\end{table}
+
+\subsection{What was not carried over}\label{sec:not}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item VS2DT input files are not read. The input is new (section 6).
+\item Exchange of a monovalent for a divalent ion, and the reverse. Exchange between ions of the same charge is included.
+\item The special meaning of a negative POND value.
+\item Energy transport (VS2DH) and reactions (VS2DRTI) were never part of VS2DT and are not here.
+\end{itemize}
+Two faults found in the VS2DT source are corrected. In the Rossi-Nimmo function a misspelled variable (\cd{vsthuout}) made the moisture content equal to the porosity beyond the dry limit, where it should be zero. A cell that switches between ponded and unponded no longer has to wait for a separate pass (section 4.4).
+
+\section{Installation and first run}
+\subsection{Requirements}
+VS3DT was developed and tested on an Apple M4 with macOS, and compiles to native arm64 code. It needs a Fortran compiler and, for several processes, an MPI library. On a Mac with Homebrew:
+\begin{lstlisting}
+brew install gcc open-mpi
+cd VS3DT
+make            # bin/vs3dt          MPI and OpenMP
+make serial     # bin/vs3dt_serial   no MPI library needed
+make debug      # bin/vs3dt_debug    slow, with run-time checks
+\end{lstlisting}
+The source is standard Fortran 2018 and the Makefile has settings for other computers, but only the Mac has been tested.
+
+\subsection{Running}
+\begin{lstlisting}
+bin/vs3dt model.inp                    # one process
+mpirun -np 4 bin/vs3dt model.inp       # four processes
+OMP_NUM_THREADS=4 bin/vs3dt model.inp  # four threads
+\end{lstlisting}
+A run that finished properly ends with \cd{NORMAL END}. If it stops early, the last line on the screen says why.
+
+\subsection{Smallest example}\label{sec:small}
+A one-metre column of sandy loam with 24 hours of rain, open at the base:
+\begin{lstlisting}
+&simulation  title='First run', lunit='m', tunit='d', nz=50, tmax=1.0 /
+&grid        dx=1., dy=1., dz=0.02 /
+&soil        function='vg', nmat=1 /
+&material    kx=1.06, por=0.41, thr=0.065, alpha=7.5, n=1.89 /
+&initial     kind='head', value=-1.0 /
+&output      tout=0.25, 0.5 /
+&period      tper=1.0, dt0=1e-4, dtmax=0.02 /
+FLUX  1 1  1 1  1 1    0.05
+DRAIN 1 1  1 1  50 50  0
+END
+\end{lstlisting}
+The file is \cd{doc/first\_run.inp}.
+
+\subsection{Two watershed examples}\label{sec:examples}
+The folder \cd{examples} of the source on GitHub has two models that are ready to run.
+\begin{itemize}
+\item \textbf{Little Washita, Oklahoma.} A watershed of 615 km$^2$ with 1 km cells and 10 layers, from the ParFlow short course. One run is a storm of 6 hours, the other five days of weather. Each takes a few seconds. A report compares them with ParFlow.
+\item \textbf{Platte River, Nebraska.} The river valley and its aquifer, 130 by 85 km with 1 km cells and 22 layers, cut from the U.S. Geological Survey model of the northern High Plains aquifer (Peterson, Flynn and Traylor, 2016). The first year takes less than a minute, and the 69 years from 1940 to 2009 take several minutes.
+\end{itemize}
+From the main folder, this runs the storm and compares the streamflow with the saved result:
+\begin{lstlisting}
+python3 examples/run_example.py little_washita/storm
+\end{lstlisting}
+The \cd{README.md} in each folder gives the sources and the assumptions. The models were not calibrated with VS3DT.
+
+\section{Theory}
+\subsection{Flow}
+VS3DT solves
+\begin{equation}\frac{\partial\theta}{\partial t}+\frac{\theta}{\phi}S_s\frac{\partial h}{\partial t}=\nabla\cdot\left[K_r(h)\,\mathbf{K}\,\nabla(h+z)\right]+q\end{equation}
+where $\theta$ is moisture content, $\phi$ porosity, $S_s$ specific storage, $h$ pressure head, $z$ elevation, $K_r$ relative conductivity, $\mathbf K$ saturated conductivity with principal values $K_x$, $K_y$, $K_z$ along the grid axes, and $q$ sources per unit volume. Solving for $\theta$ and $h$ together, as Celia and others (1990) proposed, conserves mass for any size of time step.
+
+\subsection{Soil functions}
+With effective saturation $S_e=(\theta-\theta_r)/(\phi-\theta_r)$ and $h<0$:
+\begin{description}\setlength{\itemsep}{2pt}
+\item[van Genuchten (1980) with Mualem (1976)] $S_e=[1+(\alpha|h|)^n]^{-m}$, $m=1-1/n$, and $K_r=S_e^{\,l}[1-(1-S_e^{1/m})^m]^2$ with $l=0.5$ unless \cd{vg\_l} is given.
+\item[Brooks and Corey (1964)] $S_e=(h_b/h)^\lambda$ for $h<h_b$ and $K_r=S_e^{\,3+2/\lambda}$.
+\item[Haverkamp and others (1977)] $S_e=1/[1+(h/A')^{B'}]$, $K_r=1/[1+(h/\alpha)^{\beta}]$.
+\item[Rossi and Nimmo (1994)] the junction model, which reaches zero moisture at the head $\psi_D$.
+\item[Gardner (1958)] $S_e=K_r=e^{\alpha h}$. It has exact solutions and is used for testing.
+\item[Tables] of head, moisture content and relative conductivity, with linear interpolation.
+\end{description}
+For van Genuchten soils with $n<2$, the slope of $K_r$ is infinite at $h=0$, and Newton iteration can bounce there without end. VS3DT uses a straight line for $K_r$ where $\alpha|h|<0.002$, which is suction of about 1 mm or less for most soils. As an alternative, \cd{air\_entry} sets a small air-entry head (Vogel and others, 2001).
+
+\subsection{Solute transport}
+\begin{equation}\frac{\partial(\theta c+\rho_b s)}{\partial t}=\nabla\cdot(\theta\mathbf D\nabla c)-\nabla\cdot(\mathbf q c)-\lambda(\theta c+\rho_b s)+q\,c^*\end{equation}
+where $c$ is concentration, $s$ sorbed mass per mass of soil, $\rho_b$ bulk density, $\mathbf q$ the Darcy velocity, $\lambda$ the decay rate and $c^*$ the concentration of the source. With pore velocity $\mathbf v=(u,v,w)$, the dispersion tensor has a longitudinal dispersivity $\alpha_L$, and transverse values $\alpha_{TH}$ in the horizontal and $\alpha_{TV}$ in the vertical:
+\begin{align*}
+D_{xx}&=(\alpha_Lu^2+\alpha_{TH}v^2+\alpha_{TV}w^2)/|\mathbf v|+D_m,& D_{xy}&=(\alpha_L-\alpha_{TH})uv/|\mathbf v|,\\
+D_{yy}&=(\alpha_{TH}u^2+\alpha_Lv^2+\alpha_{TV}w^2)/|\mathbf v|+D_m,& D_{xz}&=(\alpha_L-\alpha_{TV})uw/|\mathbf v|,\\
+D_{zz}&=(\alpha_{TV}u^2+\alpha_{TV}v^2+\alpha_Lw^2)/|\mathbf v|+D_m,& D_{yz}&=(\alpha_L-\alpha_{TV})vw/|\mathbf v|.
+\end{align*}
+Sorption is Freundlich, $s=K_fc^{\,b}$ (linear when $b=1$); Langmuir, $s=K_1Qc/(1+K_1c)$; or exchange between two ions of equal charge. Solute does not affect the density of the water.
+
+\subsection{Evaporation and roots}
+Evaporation from the top layer is $K\,S\,K_r(h)(h_a-h)$, never above the potential rate, where $S$ is a surface resistance (1/length) and $h_a$ the pressure head of the air. Roots take $K\,K_r(h)\,r(z)(h_{root}-h)$ from each cell, where $r$ varies linearly from \cd{rttop} at the surface to \cd{rtbot} at the rooting depth. The total never exceeds the potential rate. These are the relations of VS2D.
+
+\input{overland_text.tex}
+\section{Numerical method}
+\subsection{Grid}
+Cells are arranged in columns. Layer 1 is the top, $i$ runs along $x$ (west to east) and $j$ along $y$ (south to north). Each column may have its own top elevation and layer thicknesses. Flow between columns uses the difference in total head between the cell centres and the mean thickness of the two cells. This is the usual approximation for layers that slope gently; it neglects the angle between the layers and the horizontal. In radial runs $x$ is the radius and only one row is allowed. The axes may be tilted (\cd{tilt\_x}, \cd{tilt\_y}).
+
+\subsection{Voronoi grids}\label{sec:vor}
+On a Voronoi grid every column stands on a polygon that holds all places nearer to its own point than to any other point. Small polygons can follow streams, trenches and wells, and grow with distance from them. The columns are vertical and every layer of a column may have its own thickness, so the layers follow the land surface as on a rectangular grid.
+
+The line between the points of two neighbours crosses their common side at a right angle. The flow across a side is therefore the conductance times the difference in total head, as between rectangles, with the width of the side and the mean thickness of the two cells. The harmonic mean of conductivity uses the distance from each point to the side. In detail:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item With $K_y\neq K_x$, the conductivity across a side with normal $(n_x,n_y)$ is $K_xn_x^2+K_yn_y^2$. This is exact only for sides along the axes, because the flow then has a part along the side that is left out. Keep \cd{ky\_ratio} at 1 on Voronoi grids unless the difference is small.
+\item The velocity in a cell is found from the flows across all of its sides. In a cell at the edge of the grid only the sides that have a neighbour count.
+\item Dispersion uses the full tensor. The part along the line between the points is implicit. The rest uses concentration gradients fitted by least squares to the neighbours, from the last iterate. TVD advection uses the same gradients.
+\item Polygons of other shapes, from another grid program, are accepted when the line between neighbours stays close to the normal of their side. The listing gives the largest angle between the two. Above about 10 degrees, expect errors.
+\end{itemize}
+A grid of square cells written as polygons gives the same heads as the rectangular grid, to round-off in a steady problem and to $10^{-7}$ m on the hillslope of section 10. Concentrations with the TVD scheme differ by up to 0.0015 there, because the limiter uses fitted gradients in place of the next cell upstream.
+
+\subsection{Conductance}
+Saturated conductivity is the harmonic mean of the two cells. Relative conductivity is weighted separately: the arithmetic mean (default), the upstream value, or the geometric mean. Upstream weighting is steadier on coarse grids and is the choice of ParFlow and MODFLOW 6. The arithmetic mean is more accurate on fine grids.
+
+\subsection{Iteration}
+Flow is fully implicit in time. Each step begins with \cd{npicard} modified Picard iterations and goes on with Newton's method. A Newton step that does not reduce the residual is halved, up to \cd{nlsearch} times. The iteration ends when the sum of the residuals is below \cd{rclose} times the flows and the largest head change is below \cd{hclose}. If it does not end in \cd{maxit} iterations, the time step is cut and repeated. With overland flow the iteration starts with Newton's method, and a top cell that turns from dry to wet, or back, stops near zero for one iteration, because water on the surface and in the pores have very different storage.
+
+\subsection{Ponding and seepage}\label{sec:pond}
+VS2DT changes a boundary cell between specified flow and fixed head after each solution. With thousands of cells near the limit, as on a watershed, this can go back and forth without end. VS3DT adds the condition to the equations instead. When the head in a cell with a \cd{FLUX} boundary rises above the ponding depth, or above zero in a \cd{SEEP} cell, water leaves through a very large conductance. The head then stays within a tenth of \cd{hclose} of the limit. So a \cd{FLUX} cell takes in what the soil can accept, rejects the rest, and lets groundwater out when the water table reaches the surface. In the water balance it appears with its net flow: into the ground as \cd{in}, out of it as \cd{out}. With overland flow (section \ref{sec:over}) the rejected water stays on the land and runs downhill instead.
+
+\subsection{Transport}
+Transport is solved after flow in each time step, with the same moisture contents and flows. Advection may be upstream (default), central, or TVD with van Leer's limiter. Upstream is steady but smears sharp fronts; TVD keeps them sharper without oscillation. Cross terms of dispersion are taken from the last iterate. \cd{tweight=0.5} gives second-order accuracy in time.
+
+\section{Solvers and parallel computing}
+The linear equations have seven terms per cell. Picard systems are symmetric and use conjugate gradients; Newton and transport systems use BiCGSTAB (van der Vorst, 1992). Three preconditioners are available:
+\begin{description}\setlength{\itemsep}{2pt}
+\item[multigrid] solves each vertical column exactly in red-black order and coarsens the grid in $x$ and $y$ only. It belongs to the same family as the PFMG solver used in ParFlow (Ashby and Falgout, 1996). The number of iterations should grow little with the size of the model. It is the starting choice without overland flow. On a Voronoi grid the columns are coloured so that no two neighbours have the same colour, and solved one colour after another. Coarser grids join groups of up to four neighbouring columns.
+\item[ilu] incomplete LU without fill on each process, as in the solver of MODFLOW 6. It is the starting choice with overland flow: on the mountain watershed of section \ref{sec:guide} multigrid needed 45 linear iterations for each Newton step and sometimes failed, and ILU needed 10 to 15. On Voronoi grids only its diagonal is changed (DILU), which takes less memory. Transport always uses this or the line method.
+\item[line] one forward and backward sweep of column solutions. Simple and cheap.
+\end{description}
+For parallel runs the map is divided into blocks of whole columns, one for each MPI process. A Voronoi grid is cut again and again into halves with equal numbers of cells. Threads share the work inside a block. Section \ref{sec:times} gives measured times. Use as many processes as the computer has fast cores, and at least a few thousand cells for each.
+
+\section{Input}\label{sec:input}
+The input is a text file of Fortran namelist groups. A group starts with \cd{\&name} and ends with \cd{/}. Items may be in any order, and those left out take their defaults. Unknown names stop the run, so a misspelling can't pass unnoticed. Units of length, time and mass are your choice but must be the same throughout. File names are relative to the input file.
+
+\textbf{Array files.} Text files hold the numbers in any layout. Files that end in \cd{.bin} hold 8-byte reals. In both, $i$ runs fastest, then $j$ from south to north, then $k$ from the top down. On a Voronoi grid the cell number takes the place of $i$ and $j$.
+
+\subsection{\&simulation}\begin{items}
+title&blank&Title of the run\\ lunit, tunit, munit&m, d, g&Names of the units, for printing only\\ gnx, gny, nz&1&Number of columns, rows and layers\\ radial&.false.&Radial coordinates; $x$ is the radius\\ tilt\_x, tilt\_y&0&Angle of the axes above horizontal, degrees\\ transport&.false.&Solve for a solute\\ tmax&0&End of the run. 0 = end of the last period\\ tstart&0&Time at the start\\\end{items}
+\subsection{\&grid}\begin{items}
+dx, dy, dz&dy: 1&Cell sizes: one value for all, or one for each column, row and layer\\ x0, y0&0&Position of the south-west corner\\ top&0&Elevation of the land surface\\ top\_file&none&Land surface for each column, \cd{gnx*gny} values\\ dz\_file&none&Thickness of every cell\\ active\_file&none&1 for active cells, 0 for inactive\\ voronoi\_file&none&File with a Voronoi grid. It replaces \cd{gnx}, \cd{dx}, \cd{dy}, \cd{x0} and \cd{y0}\\\end{items}
+\textbf{Voronoi grid file.} A text file. The lines for the cells are those of the \cd{cell2d} block of the DISV package in MODFLOW 6, so a grid can move between the two programs:
+\begin{lstlisting}
+ncells nvertices
+1  x  y                         one line for each vertex
+...
+1  x  y  n  v1 v2 ... vn        one line for each cell: its point, number of vertices, vertices in order
+...
+\end{lstlisting}
+The vertices may run either way round. Neighbours must share both vertices of their common side. In zones, boundary records and observation points, \textbf{the cell number takes the place of} $i$, and $j$ is 1:
+\begin{lstlisting}
+&grid  voronoi_file='grid.vor', dz=.1,.2,.5,1.,2., top_file='top.bin' /
+...
+FLUX  1 7598  1 1  0 0   0.02         rain on cells 1 to 7598
+WELL  412 412 1 1  5 5  -3.0          a well in cell 412, layer 5
+\end{lstlisting}
+\subsection{\&solver}\begin{items}
+method&newton&\cd{newton} or \cd{picard}\\ precond&auto&\cd{multigrid}, \cd{ilu} or \cd{line}. \cd{auto} = \cd{ilu} with overland flow, else \cd{multigrid}\\ weighting&arithmetic&\cd{arithmetic}, \cd{upstream} or \cd{geometric} relative conductivity\\ npicard&2 (0)&Picard iterations before Newton. In brackets: with overland flow\\ maxit&40&Most iterations in a step\\ hclose&1e-4&Largest head change at the end, length units\\ rclose&1e-5&Residual relative to the flows\\ lintol, linmax&1e-3, 200&Reduction asked of the linear solver, and its iteration limit\\ dhmax&none&Largest head change allowed in one iteration\\ nlsearch&8 (3)&Halvings of a Newton step. 0 = no line search\\ itgrow&12&The time step grows only after a step with this many iterations or fewer\\ advection&upstream&\cd{upstream}, \cd{central} or \cd{tvd}\\ tweight&1&1 = implicit transport, 0.5 = Crank-Nicolson\\ ctol, citmax&1e-6, 50&Closure and iteration limit of transport\\\end{items}
+\subsection{\&soil and \&material}\begin{items}
+function&vg&\cd{vg}, \cd{bc}, \cd{haverkamp}, \cd{table}, \cd{rossinimmo} or \cd{gardner}\\ nmat&1&Number of \cd{\&material} groups that follow\\ default\_material&1&Class of cells that no zone or file sets\\ material\_file&none&Class of every cell; 0 = inactive\\ air\_entry&0&Air-entry head for \cd{vg}, positive\\ vg\_l&0.5&Exponent $l$\\ sorption&none&\cd{none}, \cd{freundlich}, \cd{langmuir}, \cd{mm} (monovalent) or \cd{dd} (divalent)\\\end{items}
+One \cd{\&material} group for each class:\begin{items}
+id&in order&Class number, 1 to 1000\\ kx&1&Saturated conductivity along $x$\\ ky\_ratio, kz\_ratio&1&$K_y/K_x$ and $K_z/K_x$\\ ss&0&Specific storage\\ por, thr&0.3, 0&Porosity and residual moisture content\\ alpha, n&1, 2&See table \ref{tab:par}\\ p5, p6&0&See table \ref{tab:par}\\ al, ath, atv&0, 0, ath&Dispersivities: longitudinal, transverse horizontal, transverse vertical\\ dm&0&Molecular diffusion in the soil\\ decay&0&First-order decay rate, for dissolved and sorbed mass\\ rhob&0&Bulk density\\ s1, s2, s3&0, 1, 1&Freundlich $K_f$, $b$; Langmuir $K_1$, $Q$; exchange $K_m$, capacity, total concentration\\\end{items}
+\begin{table}[H]\centering\small\caption{Meaning of the soil parameters}\label{tab:par}\begin{tabular}{lllll}\toprule Function&alpha&n&p5&p6\\\midrule vg&$\alpha$ (1/length)&$n$&&\\ bc&$h_b$ (negative)&$\lambda$&&\\ haverkamp&$A'$ (negative)&$B'$&$\alpha$&$\beta$\\ rossinimmo&$\psi_0$&$\lambda$&$\psi_D$&\\ gardner&$\alpha$ (1/length)&&&\\\bottomrule\end{tabular}\end{table}
+\textbf{\cd{\&table}} (for \cd{function='table'}): \cd{id}, \cd{heads} in descending order, \cd{thetas}, \cd{krs}.
+
+\textbf{\cd{\&zone}}: \cd{id, i1, i2, j1, j2, k1, k2} gives a block of cells a class. Later zones replace earlier ones.
+
+\textbf{\cd{\&soil\_arrays}}: \cd{ksat\_file, ky\_ratio\_file, kz\_ratio\_file, ss\_file, por\_file, thr\_file, alpha\_file, n\_file} give a value for every cell and replace those of the classes. This is the way to use POLARIS.
+\subsection{\&initial}\begin{items}
+kind&head&\cd{head}, \cd{totalhead}, \cd{theta}, \cd{watertable} or \cd{restart}\\ value&0&One value for all cells\\ head\_file, theta\_file&none&Values for every cell\\ water\_table&&Elevation of a flat water table\\ wt\_depth&&Depth of the water table below the land surface\\ wt\_file&none&Elevation of the water table for each column\\ hmin&none&Lowest pressure head above the water table\\ conc, conc\_file&0&Starting concentration\\ restart\_file&none&A \cd{.vsb} file from the same grid; its last fields and time are used\\\end{items}
+\subsection{\&et}\begin{items}
+npv, etcyc&0, 1&Number of evaporation periods and the length of each. They repeat, and values change linearly between them\\ pev, sres, ha&0, 0, $-1000$&Potential evaporation, surface resistance (1/length), pressure head of the air\\ pet&0&Potential transpiration\\ rtdep&0&Rooting depth\\ rtbot, rttop&0&Root activity at the bottom and top (1/length$^2$)\\ hroot&$-150$&Pressure head in the roots\\ root\_solute&.true.&Roots take up solute with the water\\ rtdep\_file&none&Rooting depth of every column, in place of \cd{rtdep}\\ pet\_factor\_file&none&Factor for every column on the potential transpiration, 0 or more\\ pev\_factor\_file&none&The same for the potential evaporation\\\end{items}
+\subsection{\&surface}
+Leave this group out, and no water runs over the land. Rain that the soil cannot take then ponds up to the depth you allow, and the rest is rejected (section \ref{sec:pond}). The top layer must be active in every column. The roughness is always in s/m$^{1/3}$, whatever the units of the model.
+\begin{items}
+overland&.true.&.false. = snow and wet leaves only\\ wave&diffusive&\cd{diffusive} or \cd{kinematic}\\ manning, manning\_file&0.05&Roughness of the land\\ channel\_shape&wide&\cd{wide} (rectangle without friction on the banks) or \cd{trapezoid}\\ channel\_width, channel\_width\_file&0&Width of the stream in a column, at its bed. 0 = none\\ side\_slope, side\_slope\_file&0&Trapezoid: distance across for each unit up the bank\\ channel\_manning&0.035&Roughness of the streams\\ bank\_height, bank\_height\_file&none&Depth at which a stream leaves its banks\\ hollow\_depth, hollow\_file&0&Depth of water that stays in small hollows\\ outlet&none&\cd{i, j, width, i, j, width, ...}: where surface water leaves the model. Width 0 = the width of the cell\\ outlet\_width\_file&none&The same as a map of widths\\ outlet\_slope&0.001&Slope of the water at the outlets\\ slope\_min&1e-5&Keeps the equations smooth where the water is level\\ gauges&none&\cd{i, j, i, j, ...}: columns whose streamflow is saved\\ gauge\_area\_file&none&Areas above the gauges: for each column the sum of $2^{m-1}$ over the gauges $m$ downstream of it (at most 50). Such a gauge gives all surface water that leaves its area\\ precip\_factor\_file&1&Factor on the precipitation of each column\\ temp\_offset\_file&0&Added to the temperature in each column, degrees C\\ canopy, canopy\_file&0&Water that wet leaves hold, length units\\ melt\_factor&0.003&Snowmelt per degree C and unit of time. The starting value is for metres and days\\ t\_snow, t\_rain, t\_melt&0, 2, 0&Temperatures of the snow method, degrees C\\ snow\_start&0&Snow at the start, as depth of water\\ culvert\_file&none&Culverts under roads. First line: how many. Then one line each: two columns, width, height, coefficient, height of the road over the opening's floor\\ supply\_file&none&Water brought or taken. First line: how many. Then one line each: from, until, column, layer (0 = the lowest active one), volume per time, kind\\\end{items}
+A column number in these two files is $i+(j-1)\,n_x$. The kinds of supply are 1 irrigation, 2 discharge into the stream and 3 withdrawal, all with positive rates. A withdrawal from layer 1 of a stream column takes stream water. Rates are averaged over each period. Irrigation and discharges carry the concentration of the rain. The three are columns of \cd{\_cycle.csv}. Section \ref{sec:use} shows how the tools fill these files.
+\subsection{\&output}\begin{items}
+tout&none&Times at which fields are saved. They are always saved at the start\\ each\_period&.true.&Save the fields at the end of each period too. Set it to .false. for runs with a period for every day\\ obs&none&Cells to follow in time: \cd{i, j, k, i, j, k, ...}\\ vtk&.true.&Write \cd{.vtk} files for ParaView\\ binout&.true.&Write the \cd{.vsb} file for the Python tools and restarts\\\end{items}
+\subsection{\&period and boundary records}\begin{items}
+tper&&Length of the period\\ dt0, dtmax&tper/100, none&First and largest time step\\ tmlt, tred&1.2, 0.25&Factors that lengthen and shorten the step\\ dtmin&1e-8 tper&The run stops below this\\ dsmax&none&Aim for a head change per step below this\\ sterr&0&Flow is taken as steady when the head change is below this\\ pond&0&Greatest ponding depth\\ evap, plants&as before&Turn evaporation and roots on or off\\ pev\_now, pet\_now&&Replace the potential rates of \cd{\&et} in this period\\ precip\_now&none&Rate of precipitation, with \cd{\&surface}. Use it in place of \cd{FLUX} for rain\\ temp\_now&none&Air temperature, degrees C. Without it all precipitation is rain\\ canopy, canopy\_now&.true., 1&Leaves hold water or not, and a factor on how much\\ clear&.false.&Remove all boundaries of earlier periods\\\end{items}
+Boundary records follow the group, one on each line, up to a line that says \cd{END}. Boundaries stay in force in later periods until they are replaced or cleared.
+\begin{lstlisting}
+TYPE  i1 i2  j1 j2  k1 k2  value  [CIN c | CFIX c | MFLUX m]
+\end{lstlisting}
+\cd{k1 = k2 = 0} means the highest active cell of each column.
+\begin{table}[H]\centering\small\caption{Boundary types}\begin{tabular}{l>{\raggedright\arraybackslash}p{4.4in}}\toprule
+PHEAD, THEAD&Fixed pressure head or total head\\ FLUX&Flow per unit area, positive into the soil, limited by ponding (section \ref{sec:pond})\\ WELL&Volume per time into each cell; negative for pumping\\ SEEP&Seepage face: water leaves when the pressure would rise above zero\\ DRAIN&Free drainage at unit gradient\\ EVAP&Evaporation\\ CONC&Sets only the concentration item\\ NONE&Removes a boundary\\ FILE \textit{name}&Reads more records from a file\\ FLUXMAP \textit{file} [cin \textit{c}]&A flux for the top cell of every column, from an array file\\\bottomrule\end{tabular}\end{table}
+\cd{CIN} is the concentration of water that enters (default 0). For rain given by \cd{precip\_now}, a record \cd{FLUX ... 0 CIN c} sets the concentration of the rain on those columns. A solute moves with the water on the surface too. \cd{CFIX} holds the concentration of the cell. \cd{MFLUX} adds solute mass per unit area and time. Water that leaves carries the concentration of its cell, except evaporation, which leaves the solute behind.
+
+\section{Output}
+\begin{table}[H]\centering\small\begin{tabular}{l>{\raggedright\arraybackslash}p{4.8in}}\toprule File&Contents\\\midrule
+name.lst&Time steps, iterations, final water and solute balance, times\\ name\_balance.csv&Rates for each boundary type at each step, totals and error\\ name\_obs.csv&Head, moisture content and concentration at the observation cells\\ name.vsb&All fields, for the Python tools and for restarts\\ name\_cycle.csv&With \cd{\&surface}: every part of the hydrologic cycle, and the water held in each store, at each step\\ name\_streamflow.csv&Flow at the outlets and the gauges at each step\\ name.vsu&Maps of depth, flow, infiltration, recharge, evaporation and snow, for the Python tools\\ name\_0001.vtk ...&The same fields for ParaView, one file for each time\\\bottomrule\end{tabular}\end{table}
+Fields are pressure head, moisture content, concentration and the three Darcy velocities (positive to the east, north and upward).
+
+\textbf{Read the water balance first.} The error is the difference between inflow, outflow and the gain in storage as a percentage of the flows. It should be far below 0.1 percent. A small error shows that the equations were solved, not that the model is right.
+
+\section{When a run is slow or stops}
+VS3DT stops with ``no convergence with the smallest time step'' when it can't solve a step. Try these in order:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item \textbf{Look for errors in the input.} Wrong units of conductivity or $\alpha$ are the most common cause. In POLARIS files, $n$ is not a logarithm (section 9).
+\item \textbf{Start gently.} Use a smaller \cd{dt0}, and set \cd{hmin} to $-2$ to $-10$ m so that the soil does not start extremely dry.
+\item \textbf{Use} \cd{weighting='upstream'} for cells thicker than about 0.1 m, and for watershed models.
+\item \textbf{Keep Newton and the line search.} On the watershed of section 11, Picard needed 98 step cuts to reach day 3, in about the time that Newton with the line search took for all 61 days.
+\item \textbf{For soils with $n$ below 2, and above all clays,} set \cd{air\_entry} to 0.01 to 0.02 m, or raise $n$ to 1.1 or more. A steep watershed on POLARIS soils with $n$ near 1.5 needed hundreds of step cuts without it and none with 0.02 m. The notebook uses 0.02 m.
+\item \textbf{Limit head changes} with \cd{dhmax} (for example 1 m), or \cd{dsmax}.
+\item \textbf{Try another preconditioner} if the listing shows many linear iterations.
+\end{enumerate}
+
+\section{Soils from POLARIS}
+POLARIS (Chaney and others, 2019) maps soil properties of the conterminous United States at 30 m for six depths: 0--5, 5--15, 15--30, 30--60, 60--100 and 100--200 cm. The Python tools read the mean values for any area and average them over the model layers.
+\begin{table}[H]\centering\small\caption{POLARIS units and their conversion to metres and days}\begin{tabular}{llll}\toprule Property&In the file&Conversion&VS3DT item\\\midrule
+ksat&$\log_{10}$ of cm/hr&$10^x\times0.24$&\cd{kx}, m/d\\ alpha&$\log_{10}$ of 1/kPa&$10^x\times9.80665$&\cd{alpha}, 1/m\\ n&\textbf{not a logarithm}&none&\cd{n}\\ theta\_s, theta\_r&m$^3$/m$^3$&none&\cd{por}, \cd{thr}\\\bottomrule\end{tabular}\end{table}
+Conductivity and $\alpha$ are averaged as logarithms. POLARIS has no data below 2 m: give those layers values from wells or geology. Its conductivities are statistical estimates for soil at large scale. In a MODFLOW 6 model of a coastal plain watershed in North Carolina, matching the wells took a multiplier of 0.18 on the POLARIS conductivity, so plan to calibrate.
+\begin{lstlisting}[language=Python]
+import vs3dt_tools as v
+raw  = v.polaris_download((xmin, ymin, xmax, ymax), "EPSG:26917", (ny, nx), cache="polaris.npz")
+soil = v.polaris_layers(raw, [.1, .2, .3, .4, 1.])     # ksat, por, thr, alpha, n for each layer
+v.write_array("run/ksat.bin", soil["ksat"])
+\end{lstlisting}
+
+@TESTS@
+
+@COMPARE@
+
+\section{QGIS notebook and Python tools}
+To start with nothing but a place on the map, use the guided setup of section \ref{sec:guide}. It uses the same notebook.
+
+\cd{VS3DT\_QGIS\_Workflow.ipynb} builds a model in one, two or three dimensions from a DEM and an outlet point in a QGIS project, reads POLARIS, runs the model, and shows the results. Edit its first cell and run the cells from the top.
+
+\subsection{A model from a DEM and an outlet point}\label{sec:outlet}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Add the DEM to the QGIS project. It must reach beyond the watershed on all sides. A DEM in degrees is changed to UTM metres. Elevations are changed from feet only if the file states its unit; if it does not, they are taken as metres.
+\item Make a point layer with one point on the stream at the outlet. A temporary scratch layer will do.
+\item In the notebook's settings, put the two layer names in \cd{DEM} and \cd{OUTLET}, set \cd{SOURCE} and \cd{SECTION} to \cd{None}, choose \cd{GRID = "voronoi"} or \cd{"rectangular"}, and run.
+\end{enumerate}
+Everything else has a starting value: the example's layers and weather, a water table 1.5 m deep, POLARIS soils, and 0.4 m/day below 4 m. \textbf{Those values make the model run. They do not describe your site.} Replace the weather, the deep conductivity and the starting water table with your own.
+
+The watershed is worked out on cells of 10 m, or larger ones for a very large DEM. Water goes to the lowest of the eight neighbours. From a hollow it goes along the path that rises least, so ponds, road fills and noise don't stop it. The outlet moves to the largest stream within \cd{SNAP\_M}, and all land that drains to it is the model area. A stream starts where \cd{STREAM\_KM2} drains to one place. Compare the map with what you know: a DEM does not show culverts, pipes and small ditches, and in flat land they can move the boundary. A warning is printed when the watershed touches the edge of the DEM.
+
+For a coastal plain watershed in North Carolina, a DEM and an outlet point give @SHED@
+
+\subsection{Names of the streams}\label{sec:names}
+The official names of the streams come from the USGS 3D Hydrography Program. Where it has none, the names of the high-resolution National Hydrography Dataset are used. Both hold the names of the U.S. Geographic Names Information System. The streams of the model come from the elevation model, so they do not follow the lines of the USGS exactly. Each name goes to the one path of streams that lies closest to its line. How far a line may lie away grows with the size of the stream, from 54 m to 360 m.
+
+The name of the stream at the outlet is the name of the watershed: it is in the setup window, on the hydrographs, and is offered as the name of the model. A stream without a name is called a tributary of the next named stream downstream. Type a name of your own in window 2 if you use another one; it takes the place of the official name on the maps. In the notebook, set \cd{STREAM\_NAME}. \cd{STREAM\_NAMES = False} leaves the names out. The names are kept in \cd{data/stream\_names.json}, and are read once. If the service does not answer, the model is built without names.
+
+\subsection{Several watersheds in one model}\label{sec:adjacent}
+A model can hold adjacent watersheds. Build the first one, press \textit{Add an adjacent watershed}, and click where the neighbouring stream leaves its watershed. The elevation model is read again for the larger area. Repeat this for more neighbours, or press \textit{Remove the last one}. In the notebook, list the outlets in \cd{MORE\_OUTLETS}.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item The watersheds must share a divide of ten cells or more. One that does not touch is refused; add the one between them first.
+\item Every watershed keeps its own outlet and gets its own hydrograph. In the tables, the flow at the outlet is then the sum of all, and it is called \textit{All outlets}.
+\item Water on the surface leaves each watershed at its own outlet. Groundwater can pass below the divide from one to the other. That is the main reason to model them together.
+\item A point downstream of the first outlet gives a larger watershed that holds the first one, with one outlet. A point upstream of it adds nothing.
+\end{itemize}
+
+\subsection{The hydrologic cycle and streamflow}
+With \cd{OVERLAND = True} the notebook takes the streams from the DEM. Their width and bank height follow \cd{STREAM\_WIDTH} and \cd{STREAM\_DEPTH} from the area that drains to them. The bed of every stream falls toward the outlet, hollows up to \cd{FILL\_M} are filled, and deeper ones stay as ponds. Section 7 of the notebook prints the cycle as a table and draws the streamflow at the outlet and at the \cd{GAUGES}. Section 8 maps runoff, infiltration, seepage to the surface and recharge.
+
+\textbf{The stream sizes, roughness, leaf storage and melt factor are starting values}, not measurements. The sizes are the defaults of QSWAT+. Use surveyed sections where you have them, as the next paragraphs describe.
+
+\textbf{Streams are trapezoids.} \cd{CHANNEL\_SIDE} is the side slope where none is known, 2 across for 1 up at first, and \cd{None} makes them rectangles. Known sections come from two sources in \cd{CHANNEL\_SECTIONS}, or in the window \textit{Model and run}:
+\begin{itemize}
+\item \textbf{Measured by the USGS} (\cd{"auto"}). Every discharge measurement at a station gives the width $W$ and area $A$ of the water. In a trapezoid $W^2=b^2+4zA$, so these pairs give the bed width and the side slope. The medians of all pairs are used, from the year 2000 on if there are ten or more, without visits that found several channels. At least five are needed. Such measurements don't show the height of the banks: the depth is the one that nine of ten measurements stay below, or the estimate if that is larger. The column \cd{bank\_from} says which. The measurements may have been made at slightly different places, and few are made in floods.
+\item \textbf{Your own table} of surveyed or reported sections, a CSV file in metres. Each section needs a place: \cd{x, y} in the coordinates of the model, or \cd{lon, lat}. Give one row per section with \cd{bottom\_width\_m} or \cd{top\_width\_m}, \cd{side\_slope} and \cd{depth\_m}; or one row per surveyed point with \cd{section}, \cd{offset\_m} and \cd{elev\_m}. Surveyed points become a trapezoid that is as deep as the lower bank and has the same area there. \cd{name}, \cd{source} and \cd{drained\_km2} are optional; the last one picks the right stream near a confluence. The program doesn't search reports by itself: put their numbers into this table.
+\end{itemize}
+A section holds up and down its own stream while the drained area is between half and twice that at the section. Width and depth change with the drained area there, and between two sections both count, the nearer one more. All other streams keep the estimate. The log lists the sections, the maps show them, and \cd{data/channels/sections.csv} holds them: edit it and run again, or set \cd{use} to 0 to leave one out. Bed elevations still come from the elevation model, not from the sections.
+
+\subsection{Time-enabled layers}\label{sec:time}
+Every input and output that changes with time also goes to QGIS as one raster layer that knows its dates: precipitation, evaporative demand and temperature; infiltration, net recharge, seepage to the surface, evapotranspiration, water on the surface, flow in streams, moisture at three depths, depth to water and elevation of the water table. They are in the group \textit{VS3DT <name>, through time}.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Tick one or more of the layers.
+\item Open View $>$ Panels $>$ Temporal Controller.
+\item The panel shows the first and the last day of the run and the dates of the frame. Press play, or drag the slider. If it says \textit{Temporal navigation disabled}, click the green arrow (animated navigation), then the button that sets the full range of the layers.
+\item To see other times, change the step, for example to 1 day.
+\end{enumerate}
+The dates of the frame are also written on the map above the watershed. Untick the layer \textit{Date} to hide them.
+Each layer is a GeoTIFF with one band for each time, in \cd{maps/time}. QGIS 3.38 or later is needed. The colours stay the same through time. \cd{TIME\_LAYERS = False} leaves the layers out, and \cd{TIME\_PIXEL\_M} sets the size of their pixels.
+
+\subsection{Opening a finished run}\label{sec:show}
+Plugins $>$ VS3DT $>$ Open a finished run opens a run that is complete. Its tabs show the maps, the hydrographs (section~\ref{sec:hydro}) and the uncertainty. For the maps, the model does not run again and no weather or soil data are downloaded. The same button is in the list of steps of the guided setup.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Choose the run from the list, or press \textit{Other folder} for one that is kept elsewhere.
+\item Tick the maps that change with time, the maps of the last output, or both.
+\item Press \textit{Show the maps}. The Temporal Controller opens with the dates of the run. Press play.
+\end{enumerate}
+For a run that was made without the names of its streams, a tick box looks them up and keeps them in the run (section~\ref{sec:names}).
+
+Maps that the notebook wrote are read as they are. If there are none, or the output is newer, they are made from \cd{model.vsb} and \cd{model.vsu}; the rain and the other inputs then have no layers. Tick \textit{Make the maps again} to force this. A run that was not made with the guided setup may not hold its first day or its coordinate system, and the window then asks for them. In a notebook or the Python console: \cd{import vs3dt\_show; vs3dt\_show.show("runs/my\_area")}.
+
+\textbf{Uncertainty of a finished, calibrated run.} The tab \textit{Uncertainty} runs the analysis of section~\ref{sec:unc} on the chosen run, with the calibration that is saved in it. The steps of the setup are not needed. Choose the years, the number of draws and how many run at once, and press \textit{Run the uncertainty}. Stop ends it. The button works only for a run that has a USGS stream gauge in its watershed and has been calibrated; otherwise the window says what is missing. A new analysis replaces the tables of the last one in the folder \cd{calibration} and the figure \cd{plots/uncertainty.png}.
+
+\subsection{Contour lines}\label{sec:contours}
+The tab \textit{Contours} of the same window draws contour lines on any input or output map of the run, or on any raster layer of the project. Choose the map, the time or \textit{each time}, the interval (\textit{automatic} takes a round number that gives about 10 lines), and the value to count from. \textit{Smoothing} removes the steps at the edges of the cells; the values between cells then come from a filter, and \textit{None} follows the cells exactly. Each fifth line is heavier and all are labelled. The lines are saved as a GeoPackage in \cd{maps/contours}, and a picture of the map with its lines in \cd{plots}. An interval that would give more than 500 lines is refused.
+
+\subsection{Slices that move}\label{sec:slicer}
+Plugins $>$ VS3DT $>$ Move slices through a run, or the tab \textit{Slices}, opens a map with three cross sections beside it.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Drag the west--east or the south--north line on the map, and the sections follow. A click brings both lines there.
+\item Drag the ends of line A--B, or its middle to move all of it. Draw a new one with the right mouse button.
+\item Choose the variable at the left: moisture, pressure head, total head, velocities, and the constituents of the water quality.
+\item Sliders set the time, the layer of the map, and how deep the sections reach. \textit{Contours} adds lines to the map, \textit{3D view} shows the three sections in space, and \textit{Save picture} keeps what you see.
+\end{itemize}
+
+\subsection{3D and globe views}\label{sec:globe}
+The land surface goes to the project with the maps of a run, as the layer \textit{Land surface, m}, and QGIS is told to use it as the terrain. Every map then lies on the relief in a 3D view. If you chose a terrain of your own before, it stays.
+
+In the window \textit{Open a finished run}, press one of these:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{3D view} opens a 3D map that looks north over the area. It shows the maps that are ticked in the Layers panel and follows the Temporal Controller. A project in degrees changes to the coordinates of the maps, since QGIS needs metres here. View $>$ 3D Map Views $>$ New 3D Map View does the same without the vertical scale.
+\item \textbf{Globe view} needs QGIS 3.44 or later. The globe of QGIS is smooth and has no terrain. The button therefore makes a relief of the land with a picture of the map that is on the screen, and puts it on the globe as the layer \textit{Map on the relief, for the globe}. The picture does not change with time by itself: choose another map or date, and press the button again. The date is in the name of the layer.
+\end{itemize}
+Heights are enlarged so that the relief can be seen, up to 20 times in flat land; the window says how much. On the globe they are drawn from the lowest point of the area, a little above the surface, and not from sea level. Untick the relief layer before you use the normal 3D view. The files are in \cd{maps/globe}.
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{figures/globe.png}\caption{Depth to water of a finished run on the relief of the land: 3D view (left) and globe view (right).}\end{figure}
+
+\subsection{Hydrographs}\label{sec:hydro}
+Every run with overland flow gives the daily mean flow at its outlet, at the USGS stream gauges in the watershed, and at points that you choose. They are in the run folder:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \cd{hydrographs.csv}: date, rain, and for each place the flow in m$^3$/s and in cubic feet per second, with the measured flow at a USGS gauge.
+\item \cd{hydrograph\_statistics.csv}: mean, median, lowest and highest flow, the day of the highest, the volume, the depth over the area that drains to the place, and the number of days without flow.
+\item \cd{plots/hydrographs.png}: the rain, and one panel for each place, with up to six places on a figure. The axis of the flow is logarithmic or linear.
+\end{itemize}
+The flow at every time step is in \cd{model\_streamflow.csv}. Where the rain is given by the day, peaks within a day are not simulated.
+
+\textbf{Points in a new model.} In \textit{Model and run} of the guided setup, press \textit{Add points on the map} and click on the streams. A point moves to the nearest stream. Double-click its name to change it. In the notebook, list the points in \cd{GAUGES}.
+
+\textbf{A finished run.} Choose Plugins $>$ VS3DT $>$ Open a finished run, then the tab \textit{Hydrographs}. \textit{Save and plot the hydrographs} works at once. The flow at a new point is counted while the model runs, so the output of a finished run does not hold it. Add the points and press \textit{Run a copy with these points}. The copy goes to a folder of its own, with \cd{\_points} after the name, and takes about as long as the first run. The first run is not changed. This works for runs of the guided setup, which keep their watershed.
+
+\textbf{How the flow is counted.} The program adds up all surface water that leaves the columns that drain to the point, as for a USGS gauge. If these columns do not match the area on the elevation model within 30 to 40 percent, as for a very small stream on a coarse grid, the flow through the column of the point counts instead. The run says which is used. In a script: \cd{import vs3dt\_hydro; vs3dt\_hydro.make("runs/my\_area")}.
+
+\subsection{Where the figures and maps go}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{In QGIS} with the Notebook plugin, figures open in their own windows and can be turned with the mouse, because the plugin's panel shows only text. Maps are added to the open project.
+\item \textbf{In Jupyter} the figures appear under the cells, and the maps go to a new QGIS project.
+\end{itemize}
+
+\subsection{Functions for your own scripts}
+The functions of \cd{tools/vs3dt\_tools.py} work on both kinds of grid:
+\begin{table}[H]\centering\small\begin{tabular}{l>{\raggedright\arraybackslash}p{4.2in}}\toprule
+write\_input, write\_array, run&Write the input and run the program\\ Results(file)&Read a \cd{.vsb} file: \cd{get('THETA', n)}, \cd{total\_head}, \cd{water\_table}\\ plot\_map&Map of a layer, a depth below land surface, or an elevation\\ plot\_section&Vertical slice along a row, a column or any line, with the water table and, if wanted, the cells\\ plot\_3d&Block view, with a corner cut away\\ plot\_fence&Several vertical slices in their true places in 3-D\\ slice\_viewer&Window with sliders for time, layer, row and column\\ slice\_layer, slice\_depth&Values of a map, for your own calculations\\ slice\_elevation, section&The same for an elevation and for a vertical slice\\ pyvista\_grid&The grid for PyVista, if it is installed\\ save\_raster&GeoTIFF of a map\\ Surface(results)&Read a \cd{.vsu} file: \cd{get('DEPTH', n)}, \cd{total('INFIL', n, since)}\\ cycle, print\_cycle, plot\_cycle&The hydrologic cycle between two times, as depths\\ save\_cells&Outlines of the Voronoi cells with results as columns, as a GeoPackage\\\midrule
+\multicolumn{2}{l}{\cd{tools/vs3dt\_voronoi.py}}\\ make\_voronoi&Voronoi grid inside a boundary, fine along lines and through given points\\ write\_voronoi, read\_voronoi&The grid file of \cd{voronoi\_file}\\ Mesh&Cell areas, \cd{locate(x, y)}, \cd{cell\_mean(raster, x, y)}\\\midrule
+\multicolumn{2}{l}{\cd{tools/vs3dt\_watershed.py}}\\ read\_dem&DEM in metres on square cells\\ delineate&Watershed, boundary and streams above an outlet\\\bottomrule\end{tabular}\end{table}
+\begin{lstlisting}[language=Python]
+import vs3dt_watershed as ww, vs3dt_voronoi as vv
+z, origin, cell, crs = ww.read_dem("dem.tif", 10.)
+w = ww.delineate(z, origin, cell, (739520., 3756535.))
+mesh, on_stream = vv.make_voronoi(w["boundary"], ww.smooth_lines(w["streams"], cell), near=30., far=80.)
+vv.write_voronoi("run/grid.vor", mesh)
+top = mesh.cell_mean(z, w["x"], w["y"])              # land surface of every column
+\end{lstlisting}
+On a Voronoi grid, \cd{row} and \cd{col} in the plotting functions mean up to 200 evenly spaced slice positions in each direction, and \cd{cut} takes coordinates.
+
+\section{Guided setup from public data}\label{sec:guide}
+The guided setup finds the input of a watershed model from an outlet point alone. It covers the 48 adjoining states. No account or key is needed. Only coordinates and dates, and with some choices soil textures, go to the data services.
+
+\subsection{Start}
+With the QGIS plugin (section \ref{sec:plugin}), click the watershed button in the toolbar. Without it, double-click \cd{VS3DT\_Start.command} in the Finder. QGIS opens on a map of the United States with the USGS Topo map as background, and two floating windows: the list of steps with a log, and the window of the first step. Nothing is installed in QGIS this way. In a QGIS that is already open, use the Python console:
+\begin{lstlisting}[language=Python]
+import sys; sys.path.insert(0, "/path/to/VS3DT/tools")
+import vs3dt_wizard; vs3dt_wizard.start(iface)
+\end{lstlisting}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/guide_start.png}\caption{The start: a map of the United States and the floating windows.}\end{figure}
+
+\subsection{The ten windows}
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item \textbf{Outlet.} Zoom in and click the stream where the water leaves your area, or type latitude and longitude. The point moves to the largest stream within the distance that you set.
+\item \textbf{Elevation and watershed.} The elevation models that cover the area are listed, best first: lidar on 1 m cells where it exists, else the national 10 m model. \textit{Build the watershed} makes the boundary and the streams, and compares them with the USGS basin of the same river reach. The names of the streams are looked up and written on the map (section~\ref{sec:names}). You can then add adjacent watersheds (section~\ref{sec:adjacent}).
+\item \textbf{Soils.} POLARIS is the starting choice. SSURGO and SoilGrids are the others. \textit{Compare the sources} shows the median conductivity, porosity, $\alpha$ and $n$ of each in your watershed.
+\item \textbf{Geologic units.} Choose a source and read the units. The table shows their rocks and starting properties, and you can change every number. The regional sequence of units appears below it.
+\item \textbf{Dates and weather.} Set the first day, and the duration or the last day. \textit{Compare with gauges} puts four rain sources beside the gauges within 40 km and selects the best match. Choose the source of reference evapotranspiration and the length of the warm-up. \textit{Use my own file} reads a CSV with the columns \cd{date}, \cd{rain\_mm}, \cd{eto\_mm} and, if you like, \cd{tmin\_c} and \cd{tmax\_c}.
+\item \textbf{Vegetation and rooting depth.} The land cover classes of the area are listed with rooting depth, plant cover, crop factor, roughness and leaf storage, which you can change.
+\item \textbf{Water quality.} Optional: oxygen, nitrate, chloride and BOD, with what comes in, what the land adds, the rates, and samples (section \ref{sec:qual}).
+\item \textbf{Model and run.} Name, grid, layers and processes, with an estimate of the number of cells. Overland flow and snow are on. Where the relief is above 100 m, two layers of 10 and 20 m are added, because a mountain water table lies deep. \textit{Save and run} builds and runs the model with the cells of the notebook, inside QGIS. The windows and the map stay usable while it computes. Tick boxes add culverts, water use and the comparison with USGS gauges (section \ref{sec:use}).
+\item \textbf{Calibration and uncertainty.} Many runs of a finished model with other factors, to follow streamflow, water quality samples or both (sections \ref{sec:cal}, \ref{sec:unc} and \ref{sec:qual}).
+\item \textbf{Weather and land scenarios.} Other weather or a wet year of the record, and crops, irrigation, fertilizer and harvests on areas that you choose, beside the calibrated model (section \ref{sec:manage}).
+\item \textbf{New data for the calibration.} Which new measurements would improve the calibration most: where, what, and by which test (section \ref{sec:advice}).
+\end{enumerate}
+You can go back to any step. A new watershed clears the geology, weather and vegetation of the old one.
+\begin{figure}[H]\centering\includegraphics[width=.8\textwidth]{figures/guide_geology.png}\caption{Geologic units at a place on the Coastal Plain of North Carolina, from the USGS framework of the Carolinas.}\end{figure}
+
+\subsection{What it leaves behind}
+\textbf{Continue a model.} The setup is saved after every step. After a restart, window 1 lists the models that hold data: choose one and press \textit{Continue}. The steps whose data are there are skipped, and the first step that is not done opens, or the last window if all are done. Any step can still be opened from the setup window. It then shows what is loaded, and \textit{Next} uses it without another download. New data are read only if you change the source or the dates, or ask for them. A new outlet gets a folder of its own. A run also keeps its watershed, grid and soils: only what your changes affect is worked out again. After a change of the cell size, the grid is made again, but the soils are not read again.
+
+\textbf{Stop.} While a window reads data or runs the model, it shows the task, the time so far and how far it is: the map square of the soil survey, or the day of the warm-up or the simulation. \textit{Stop} in that window or in the setup window gives up the task at once; Esc and the close button do the same. Choices made before stay. If you stop the restrictive layers, that option is switched off, and \textit{Next} goes on without it. If you stop a run, the VS3DT program ends too, and \textit{Save and run} starts again from the beginning. Large watersheds take longer: the restrictive layers of a 1,560 km$^2$ watershed took about 7 s.
+
+Everything is in \cd{runs/<name>}: the choices in \cd{setup.json}, the data in \cd{data}, and the input, results, figures and maps of the run. To build the model again, or to change something that the windows do not offer, open the notebook, set \cd{SETUP = "<name>"} and run its cells. These tables may be edited in a spreadsheet, and the notebook uses the new values:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \cd{data/geology/geology\_units.csv}: conductivity, $K_z/K_x$, porosity, residual moisture content, specific storage, $\alpha$ and $n$ of each unit.
+\item \cd{data/vegetation/landcover\_classes.csv}: rooting depth, plant cover, crop factor, winter share, roughness and leaf storage of each class.
+\item \cd{data/climate/climate.csv}: rain, reference evapotranspiration and temperature of each day.
+\item \cd{data/quality/land\_loads.csv}: nitrogen, chloride and BOD that each land cover adds, kg per hectare and year.
+\end{itemize}
+Without the guided setup, the same sources are available in the notebook's settings: \cd{SOILS}, \cd{GEOLOGY}, \cd{CLIMATE} with \cd{START} and \cd{END} or \cd{DAYS}, \cd{VEGETATION} and \cd{SPINUP\_DAYS}.
+
+\subsection{Sources}
+\begin{small}\begin{longtable}{>{\raggedright}p{.85in}>{\raggedright}p{2.05in}>{\raggedright\arraybackslash}p{3.2in}}\caption{Public data sources of the guided setup}\\\toprule Input&Source&Use\\\midrule\endhead
+Elevation&USGS 3DEP lidar, 1 m&First choice where it covers the whole area. Newer surveys lie on top of older ones\\
+&USGS 3DEP 1/3 arc-second, 10 m&Finds how far the watershed reaches; fills gaps in lidar\\\midrule
+Soils&POLARIS, 30 m (Chaney and others, 2019)&Starting choice\\
+&SSURGO (USDA)&Conductivity from the survey; van Genuchten values from texture and bulk density with Rosetta 3 (Zhang and Schaap, 2017)\\
+&SoilGrids 2.0, 250 m (Poggio and others, 2021)&All values with Rosetta 3\\\midrule
+Geology&USGS Professional Paper 1773 (Campbell and Coes, 2010)&Coastal Plain of the Carolinas only: tops of 16 aquifers and confining units, and conductivity from the calibrated model\\
+&State Geologic Map Compilation (Horton and others, 2017)&Units at the surface with their rock types\\
+&Macrostrat (Peters and others, 2018)&Units at the surface from many maps, and the regional sequence of units\\\midrule
+Rain&PRISM, 4 km; Daymet, 1 km; gridMET, 4 km&Daily, from about 1980\\
+&NOAA AORC, 1 km&Hourly, from 1979\\
+&Gauges of the Applied Climate Information System&Only to compare the sources\\\midrule
+Evapo\-transpiration&gridMET (Abatzoglou, 2013)&Penman-Monteith reference value for grass\\
+&PRISM or Daymet temperatures&Method of Hargreaves and Samani (1985)\\\midrule
+Vegetation&Annual NLCD, 30 m (USGS)&Land cover of the year of the first day, up to 2025\\
+&LANDFIRE 2025, 30 m&Trees, shrubs and herbs with the share of ground that they cover\\
+&Fan and others (2017)&Mean of the maximum rooting depths observed for each type of plant\\\midrule
+Water quality&Water Quality Portal (USGS, EPA, states)&Samples of oxygen, nitrate, chloride and BOD in the area and the days of the run\\\bottomrule\end{longtable}\end{small}
+Three data sets were found and not used. The calibrated transmissivity map of the United States by Zell and Sanford (2020) comes only in one archive of 918 MB. The GLHYMPS map of permeability is only a download too, but its values for each rock type are the ones used here. The global map of rooting depth by Fan and others could not be reached.
+
+\subsection{How the inputs are made}
+\textbf{Watershed.} The search box grows until the area no longer changes. This matters where a road fill or a pond blocks a valley: in a small box the water would leave over the edge, and a branch would be lost.
+
+\textbf{Geologic units.} The soil values reach down to 2 m, or to the bedrock depth of Shangguan and others (2017) over hard rock. A model cell that holds more than one material gets the mean conductivity by thickness along the layers and the harmonic mean across them, so a thin clay bed still holds back vertical flow in a thick layer. A map of surface units says nothing about what lies below them: each unit is taken to reach the base of the model. Use the framework, or your own borings, when the sequence matters.
+
+\begin{table}[H]\centering\small\caption{Starting properties of rock types. Permeability is from Gleeson and others (2011), with one standard deviation, and porosity from Gleeson and others (2014). Specific storage is the middle of ranges by Domenico and Mifflin (1965). $K_z/K_x$ is assumed}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{>{\raggedright\arraybackslash}p{2.1in}rrrrr}\toprule Rock type&$K$, m/day&Usual range, m/day&Porosity&$S_s$, 1/m&$K_z/K_x$\\\midrule
+@ROCKS@\bottomrule\end{tabular}\end{table}
+
+\textbf{Weather.} Each day is a period, and with AORC each wet hour is one. Daily rain is spread over 24 hours, which understates runoff from short storms; AORC does not have this fault. The warm-up runs before the first day with the mean rain and evapotranspiration of the year before, so that the water table finds its own level.
+
+\textbf{Land surface.} The roughness of each land cover comes from a published table for the NLCD classes, made for flood plains; shallow sheet flow over grass or litter can be several times rougher. Leaf storage comes from a published table too. In the cool season it falls to the winter share of the class. Temperature falls by 6.5 $^\circ$C for each km of height.
+
+\textbf{Vegetation.} The demand of plants is the reference evapotranspiration times crop factor and plant cover; the rest of the crop factor goes to bare soil. Crop factors, plant cover and the share of transpiration that goes on in winter are starting values set for VS3DT with FAO-56 (Allen and others, 1998) as a guide, not measured values. In cool months demand falls toward the winter share, between 30-day mean temperatures of 12 and 4 $^\circ$C. Roots stop at the shallowest restrictive layer of SSURGO unless you turn that off.
+
+\subsection{What to check}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Conductivity.} From one standard deviation below the mean to one above, a rock type spans a factor of 60 to 100{,}000. Replace the starting value with local tests, then calibrate to water levels and streamflow (section \ref{sec:cal}).
+\item \textbf{The yearly balance.} Compare evapotranspiration and outflow with a stream gauge nearby. The first run of a new area is not calibrated, and in both areas where it was tested it gave too little streamflow.
+\item \textbf{The best rain source} depends on place and dates. Correlation of days is low for a source that ends its day at another hour.
+\item \textbf{The watershed} at roads, ditches and flat divides.
+\end{itemize}
+
+\subsection{Two trials}
+@TRIALS@
+
+\subsection{Functions}
+\cd{tools/vs3dt\_sources.py} holds the sources, for your own scripts: \cd{find\_watershed}, \cd{dem\_sources}, \cd{nldi\_check}, \cd{soils}, \cd{geology}, \cd{geology\_cells}, \cd{apply\_geology}, \cd{geologic\_column}, \cd{compare\_rain}, \cd{climate}, \cd{weather\_periods}, \cd{landcover}, \cd{vegetation\_maps}. \cd{tools/vs3dt\_quality.py} holds the loads, the samples and the comparison of water quality, and \cd{tools/vs3dt\_manage.py} the management scenarios. \cd{tools/vs3dt\_scenario.py} adds the weather and more land management, and \cd{tools/vs3dt\_crops.py} the crops (section \ref{sec:manage}). \cd{tools/vs3dt\_laptop.py} compiles the version with MPI in \cd{bin/mpi} and uses one process for each fast core. \cd{tools/vs3dt\_names.py} looks up the names of streams, and \cd{tools/vs3dt\_globe.py} makes the 3D and globe views.
+\begin{lstlisting}[language=Python]
+import vs3dt_sources as vs
+w = vs.find_watershed(-83.4070, 35.0597, folder="my_area")     # longitude, latitude
+g = vs.geology("sgmc", w["bounds"], w["crs"], "my_area/geology")
+c = vs.compare_rain(-83.43, 35.05, "2025-05-01", "2025-05-31")
+\end{lstlisting}
+
+@CALIBRATION@
+\input{advice_text.tex}
+@QUALITY@\input{plugin_text.tex}
+\input{arcgis_text.tex}
+\section{Limitations}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Overland flow has no inertia: no dam-break waves, tides and no weirs or gates. Culverts are simple openings (section \ref{sec:use}). Streams are trapezoids or rectangles, without a flood plain of their own shape, and stay in the columns that hold them. The whole area of a stream column lies at the level of the bed, so evaporation there is too high where the channel is much narrower than the column.
+\item Snow is a degree-day account, without frozen soil or loss from the snow. One temperature and one precipitation rate apply to each period, with factors by column.
+\item Air pressure is constant. There is no hysteresis, vapor flow, heat, density effect, swelling soil or macropore flow.
+\item Fractures and other features smaller than a cell need equivalent properties.
+\item Layers that follow the land surface should slope gently, by less than about 10 percent.
+\item One solute with \cd{transport=.true.}, and the four constituents of \cd{\&quality}: no ammonium, phosphorus, algae or bacteria. They do not affect the density of the water.
+\item Management scenarios do not calculate the growth or yield of crops (section \ref{sec:manage}).
+\item Radial and tilted runs need a rectangular grid. All layers reach across the whole grid; only map-view cells can be refined locally.
+\item On Voronoi grids, a horizontal difference between $K_x$ and $K_y$ is approximate (section \ref{sec:vor}).
+\item Coarse layers near the surface understate rapid infiltration. Halve them once to see how much the answer changes.
+\item The features of VS2DT listed in section \ref{sec:not} are missing.
+\end{itemize}
+
+\section*{References}\addcontentsline{toc}{section}{References}\small\setlength{\parskip}{1pt}
+Abatzoglou, J.T., 2013, Development of gridded surface meteorological data for ecological applications and modelling: International Journal of Climatology, v. 33.\par
+Allen, R.G., and others, 1998, Crop evapotranspiration: FAO Irrigation and Drainage Paper 56.\par
+Ashby, S.F., and Falgout, R.D., 1996, A parallel multigrid preconditioned conjugate gradient algorithm for groundwater flow simulations: Nuclear Science and Engineering, v. 124.\par
+Beven, K., and Binley, A., 1992, The future of distributed models---Model calibration and uncertainty prediction: Hydrological Processes, v. 6.\par
+Bieger, K., and others, 2017, Introduction to SWAT+, a completely restructured version of the Soil and Water Assessment Tool: Journal of the American Water Resources Association, v. 53.\par
+Brooks, R.H., and Corey, A.T., 1964, Hydraulic properties of porous media: Colorado State University Hydrology Paper 3.\par
+Campbell, B.G., and Coes, A.L., eds., 2010, Groundwater availability in the Atlantic Coastal Plain of North and South Carolina: U.S. Geological Survey Professional Paper 1773.\par
+Celia, M.A., Bouloutas, E.T., and Zarba, R.L., 1990, A general mass-conservative numerical solution for the unsaturated flow equation: Water Resources Research, v. 26.\par
+Chaney, N.W., and others, 2019, POLARIS soil properties: 30-m probabilistic maps of soil properties over the contiguous United States: Water Resources Research, v. 55.\par
+Dickinson, R.E., 1984, Modeling evapotranspiration for three-dimensional global climate models, in Climate processes and climate sensitivity: American Geophysical Union Geophysical Monograph 29.\par
+Doherty, J., 2015, Calibration and uncertainty analysis for complex environmental models: Watermark Numerical Computing, Brisbane, Australia.\par
+Domenico, P.A., and Mifflin, M.D., 1965, Water from low-permeability sediments and land subsidence: Water Resources Research, v. 1.\par
+Fan, Y., and others, 2017, Hydrologic regulation of plant rooting depth: Proceedings of the National Academy of Sciences, v. 114.\par
+Elmore, H.L., and Hayes, T.W., 1960, Solubility of atmospheric oxygen in water: Journal of the Sanitary Engineering Division, American Society of Civil Engineers, v. 86.\par
+Gardner, W.R., 1958, Some steady-state solutions of the unsaturated moisture flow equation: Soil Science, v. 85.\par
+Gleeson, T., and others, 2011, Mapping permeability over the surface of the Earth: Geophysical Research Letters, v. 38.\par
+Gleeson, T., and others, 2014, A glimpse beneath earth's surface---GLobal HYdrogeology MaPS (GLHYMPS) of permeability and porosity: Geophysical Research Letters, v. 41.\par
+Gupta, H.V., Kling, H., Yilmaz, K.K., and Martinez, G.F., 2009, Decomposition of the mean squared error and NSE performance criteria: Journal of Hydrology, v. 377.\par
+Hargreaves, G.H., and Samani, Z.A., 1985, Reference crop evapotranspiration from temperature: Applied Engineering in Agriculture, v. 1.\par
+Haverkamp, R., and others, 1977, A comparison of numerical simulation models for one-dimensional infiltration: Soil Science Society of America Journal, v. 41.\par
+Healy, R.W., 1990, Simulation of solute transport in variably saturated porous media with supplemental information on modifications to the U.S. Geological Survey's computer program VS2D: U.S. Geological Survey Water-Resources Investigations Report 90-4025.\par
+Horton, J.D., San Juan, C.A., and Stoeser, D.B., 2017, The State Geologic Map Compilation (SGMC) geodatabase of the conterminous United States: U.S. Geological Survey Data Series 1052.\par
+Hsieh, P.A., Wingle, W., and Healy, R.W., 2000, VS2DI---A graphical software package for simulating fluid flow and solute or energy transport in variably saturated porous media: U.S. Geological Survey Water-Resources Investigations Report 99-4130.\par
+Kollet, S.J., and Maxwell, R.M., 2006, Integrated surface-groundwater flow modeling: Advances in Water Resources, v. 29.\par
+Langevin, C.D., and others, 2017, Documentation for the MODFLOW 6 Groundwater Flow Model: U.S. Geological Survey Techniques and Methods 6-A55.\par
+Lappala, E.G., Healy, R.W., and Weeks, E.P., 1987, Documentation of computer program VS2D to solve the equations of fluid flow in variably saturated porous media: U.S. Geological Survey Water-Resources Investigations Report 83-4099.\par
+McKay, M.D., Beckman, R.J., and Conover, W.J., 1979, A comparison of three methods for selecting values of input variables in the analysis of output from a computer code: Technometrics, v. 21.\par
+Mualem, Y., 1976, A new model for predicting the hydraulic conductivity of unsaturated porous media: Water Resources Research, v. 12.\par
+O'Connor, D.J., and Dobbins, W.E., 1958, Mechanism of reaeration in natural streams: Transactions of the American Society of Civil Engineers, v. 123.\par
+Peters, S.E., Husson, J.M., and Czaplewski, J., 2018, Macrostrat---A platform for geological data integration and deep-time Earth crust research: Geochemistry, Geophysics, Geosystems, v. 19.\par
+Peterson, S.M., Flynn, A.T., and Traylor, J.P., 2016, Groundwater-flow model of the northern High Plains aquifer in Colorado, Kansas, Nebraska, South Dakota, and Wyoming: U.S. Geological Survey Scientific Investigations Report 2016-5153.\par
+Poggio, L., and others, 2021, SoilGrids 2.0---Producing soil information for the globe with quantified spatial uncertainty: SOIL, v. 7.\par
+Rossi, C., and Nimmo, J.R., 1994, Modeling of soil water retention from saturation to oven dryness: Water Resources Research, v. 30.\par
+Shangguan, W., and others, 2017, Mapping the global depth to bedrock for land surface modeling: Journal of Advances in Modeling Earth Systems, v. 9.\par
+Streeter, H.W., and Phelps, E.B., 1925, A study of the pollution and natural purification of the Ohio River: U.S. Public Health Service Bulletin 146.\par
+Tiedeman, C.R., Hill, M.C., D'Agnese, F.A., and Faunt, C.C., 2003, Methods for using groundwater model predictions to guide hydrogeologic data collection, with application to the Death Valley regional groundwater flow system: Water Resources Research, v. 39, no. 1.\par
+Tracy, F.T., 2006, Clean two- and three-dimensional analytical solutions of Richards' equation for testing numerical solvers: Water Resources Research, v. 42.\par
+U.S. Department of Agriculture, 1986, Urban hydrology for small watersheds: Soil Conservation Service Technical Release 55.\par
+U.S. Environmental Protection Agency, 1995, Process design manual---Land application of sewage sludge and domestic septage: EPA/625/R-95/001.\par
+van der Vorst, H.A., 1992, Bi-CGSTAB---A fast and smoothly converging variant of Bi-CG: SIAM Journal on Scientific and Statistical Computing, v. 13.\par
+van Genuchten, M.Th., 1980, A closed-form equation for predicting the hydraulic conductivity of unsaturated soils: Soil Science Society of America Journal, v. 44.\par
+Vogel, T., van Genuchten, M.Th., and Cislerova, M., 2001, Effect of the shape of the soil hydraulic functions near saturation on variably-saturated flow predictions: Advances in Water Resources, v. 24.\par
+Zell, W.O., and Sanford, W.E., 2020, Calibrated simulation of the long-term average surficial groundwater system and derived spatial distributions of its characteristics for the contiguous United States: Water Resources Research, v. 56.\par
+Zhang, Y., and Schaap, M.G., 2017, Weighted recalibration of the Rosetta pedotransfer model with improved estimates of hydraulic parameter distributions and summary statistics (Rosetta3): Journal of Hydrology, v. 547.\par
+\end{document}

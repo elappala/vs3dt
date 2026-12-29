@@ -1,0 +1,22 @@
+\subsection{Example: Little Pee Dee River}\label{sec:peedee}
+The watershed has 1,559 km$^2$ in North and South Carolina. Gauge 02132500 near Dillon (1,357 km$^2$) was used for the fit, in 2024 and 2025. These years hold the largest flood of the record used, in August 2024. The gauge on Big Shoe Heel Creek near Laurinburg (02132320, 216 km$^2$) and the dry year 2026 were kept aside. Part of the 2026 flows are still provisional. The grid had 2,576 columns, 700 m apart along streams and 1,750 m elsewhere, and 10 layers down to 15 m. Figure \ref{fig:block} on the first page shows this model in three dimensions. Sixteen final trials were chosen by hand from the results of an earlier pattern search on a coarser grid.
+
+\begin{table}[H]\centering\small\caption{Fit of the calibrated model, daily flow}\begin{tabular}{lrrrr}\toprule &\multicolumn{2}{c}{Dillon}&\multicolumn{2}{c}{Big Shoe Heel Creek}\\ &2024--2025&2026&2024--2025&2026\\\midrule
+Kling-Gupta efficiency&0.89&0.44&0.84&0.41\\ Nash-Sutcliffe efficiency&0.87&0.27&0.70&$-0.13$\\ The same, for the logarithms&0.24&$-2.61$&0.41&$-1.80$\\ Correlation&0.95&0.86&0.86&0.71\\ Volume, model / measured&1.03&0.97&1.05&0.99\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/calibration_dillon.png}\caption{Measured and calculated flow at both gauges.}\end{figure}
+
+\textbf{The factors.} Three were enough: \cd{et} 0.7, \cd{rock\_k} 60 and \cd{stream\_n} 10. Other sets with more factors scored up to 0.01 better, which is no reason to prefer them.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Evapotranspiration} decides the volume. With 0.76 in place of 0.70, more than a quarter of the flow at Dillon was missing. Starting values of crop factors and plant cover are thus too thirsty here, and an uncalibrated model gives too little streamflow.
+\item \textbf{Conductivity of the soil} needed no change from POLARIS.
+\item \textbf{Conductivity of the rock.} Units of silt and clay got 60 times their starting value, which is inside their range of 0.01 to 100 times. Units of sand stop at \cd{k\_high}, about 15 times their starting value. Such large factors may mean that these units hold more sand than their class suggests, or that the model lacks deeper aquifers.
+\item \textbf{Roughness of the streams}, 0.45, is far above that of an open channel. It stands for wooded swamps, bends and channels that are smaller than a cell. It is not a measured roughness. This example has rectangular streams; section \ref{sec:shape} repeats it with trapezoids.
+\end{itemize}
+\textbf{Single years are less certain than the average.} The volumes, model / measured, were:
+\begin{table}[H]\centering\small\caption{Volume of streamflow by year, model / measured}\begin{tabular}{lrrrr}\toprule &2023&2024&2025&2026\\\midrule Dillon&0.58&0.94&1.20&0.97\\ Big Shoe Heel Creek&0.79&1.04&1.06&0.99\\\bottomrule\end{tabular}\end{table}
+The year 2023 was not used for the fit, and the model misses much of its flow. Part of this may come from the starting water levels, which a warm-up with average weather provides; this was not tested. Leave out the first year when you judge a model, or start it a year or more earlier.
+
+\textbf{The grid matters most for low flow.} In long dry spells the model with 2,576 columns runs nearly dry while the river still carries 1 to 3 m$^3$/s, and in 2026 its flow swings about half as much again as the measured flow. This is why the efficiencies of 2026 are poor in the table above, although the volume is right. Don't use this grid for low flows. The same factors were then run for 2024 with 6,915 columns, 395 m apart along streams, and the flow of dry weather came out much better. A likely reason is that small cells let the streams cut into the water table.
+\begin{table}[H]\centering\small\caption{The calibrated factors in 2024 on two grids}\begin{tabular}{lrrrr}\toprule &\multicolumn{2}{c}{Dillon}&\multicolumn{2}{c}{Big Shoe Heel Creek}\\ Columns&2,576&6,915&2,576&6,915\\\midrule
+Kling-Gupta efficiency&0.89&0.83&0.86&0.61\\ Nash-Sutcliffe efficiency&0.91&0.90&0.79&0.74\\ The same, for the logarithms&0.23&0.83&0.45&0.73\\ Volume, model / measured&0.94&0.91&1.04&1.02\\\bottomrule\end{tabular}\end{table}
+Floods come out lower on the finer grid. A factor for the stream roughness that was found on coarse cells is too high for small ones, so \cd{stream\_n} should be fitted again there.

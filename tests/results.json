@@ -1,0 +1,512 @@
+{
+ "t01": {
+  "rms_theta": [
+   0.0012817344878316274,
+   0.0011184443316611058,
+   0.0009458160907476645
+  ],
+  "infiltration_cm": 4.1813861,
+  "infiltration_fine_cm": 4.117765,
+  "picard_vs_newton_cm": 0.07122220402903996,
+  "balance_percent": 2.8040639e-08,
+  "vs2dt_rms_theta": [
+   0.0012814389339539467,
+   0.0011182416412444727,
+   0.0009456513929872768
+  ],
+  "vs3dt_minus_vs2dt_rms_theta": 2.725643227707833e-07,
+  "pass": true,
+  "title": "1-D infiltration into dry soil (Celia and others, 1990)",
+  "seconds": 4.3
+ },
+ "t02": {
+  "rms_head_m": [
+   0.0005624071314478258,
+   0.00033102001355793257,
+   7.715661824054043e-05,
+   7.788614856779246e-05
+  ],
+  "balance_percent": 4.7327774e-12,
+  "pass": true,
+  "title": "1-D transient infiltration, Gardner soil, exact solution",
+  "seconds": 0.7
+ },
+ "t03": {
+  "rms_upstream": 0.01141549898411794,
+  "solute_error_percent_upstream": 7.1615288e-13,
+  "rms_tvd": 0.0015275867972912051,
+  "solute_error_percent_tvd": 1.3488994e-13,
+  "rms_central": 0.0002560958793071059,
+  "solute_error_percent_central": 9.0179302e-14,
+  "pass": true,
+  "title": "1-D transport with sorption and decay, exact solution",
+  "seconds": 2.2
+ },
+ "t04": {
+  "balance_percent": 3.7342151e-05,
+  "rain_m": 0.1299999622,
+  "evaporation_m": 0.0410073099527076,
+  "transpiration_m": 0.11980639747481041,
+  "drainage_m": 0.0054885169526701786,
+  "vs3dt_minus_vs2dt_rms_head_m": [
+   0.005148142656374819,
+   0.009531946676426506,
+   0.011240065538347289,
+   0.01455728956633023
+  ],
+  "pass": true,
+  "title": "1-D column with POLARIS soils: rain, evaporation, roots, free drainage",
+  "seconds": 1.0
+ },
+ "t05": {
+  "rms_head_m": [
+   0.0007724400829473691,
+   0.00027248909819964546
+  ],
+  "balance_percent": 3.0961183e-10,
+  "pass": true,
+  "title": "2-D wetting, Gardner soil, exact solution",
+  "seconds": 1.4
+ },
+ "t06": {
+  "balance_percent": 2.7432242e-07,
+  "vs3dt_minus_vs2dt_rms_head_m": [
+   0.013445334544747821,
+   0.001161739149322465,
+   0.00017080255135194122
+  ],
+  "seepage_m3_per_d": 0.0,
+  "pass": true,
+  "title": "2-D seepage through an earth dam (VS2DT flow example 1)",
+  "seconds": 2.4
+ },
+ "t07": {
+  "volume_radial_m3": 0.0026501288,
+  "volume_3d_m3": 0.00264354524,
+  "difference_percent": -0.24842415206385304,
+  "balance_percent": 1.5441308e-06,
+  "radial_vs3dt_minus_vs2dt_rms_head_m": 9.691142146963755e-05,
+  "pass": true,
+  "title": "Infiltration from a disc: radial section against the full 3-D grid, POLARIS topsoil",
+  "seconds": 17.8
+ },
+ "t08": {
+  "balance_percent": 4.6077616e-06,
+  "solute_error_percent": 1.4802974e-13,
+  "vs3dt_minus_vs2dt_rms_head_m": [
+   1.0655741945040996e-05,
+   1.4973777804664677e-05,
+   3.496256506624004e-05
+  ],
+  "vs3dt_minus_vs2dt_rms_conc": [
+   1.4404355478066962e-05,
+   1.4481934857472675e-05,
+   1.2447703181027152e-05
+  ],
+  "pass": true,
+  "title": "2-D trench in layered POLARIS soil with a solute",
+  "seconds": 8.8
+ },
+ "t09": {
+  "steady_rms_head_m": {
+   "11": 0.0016994287106142662,
+   "21": 0.0004776835553492226,
+   "41": 0.00012745041850829058
+  },
+  "order": [
+   1.8309227266827706,
+   1.9061191009579004
+  ],
+  "transient_rms_head_m": [
+   0.00102045544998044
+  ],
+  "balance_percent": 1.8232042e-11,
+  "pass": true,
+  "title": "3-D wetting, Gardner soil, exact solution (after Tracy, 2006)",
+  "seconds": 12.7
+ },
+ "t10": {
+  "peak_tvd": 0.13243028990379588,
+  "rms_over_peak_tvd": 0.0459893943774767,
+  "centre_error_m_tvd": 0.007016990201188925,
+  "variance_along_across_tvd": [
+   7.556302186301772,
+   0.9271848481621914
+  ],
+  "peak_central": 0.1676263548593184,
+  "rms_over_peak_central": 0.033062763618128564,
+  "centre_error_m_central": 6.350574903247304e-06,
+  "variance_along_across_central": [
+   7.401072546708536,
+   0.7397303901739963
+  ],
+  "variance_along_across_exact": [
+   7.397200282819472,
+   0.7397292907701806
+  ],
+  "peak_exact": 0.18638262283915905,
+  "pass": true,
+  "title": "3-D plume in flow oblique to the grid, exact solution",
+  "seconds": 34.2
+ },
+ "t11": {
+  "cells": 14400,
+  "balance_percent": 1.2901948e-06,
+  "solute_error_percent": 8.2669863e-14,
+  "wall_s_4_processes": 16.14659285545349,
+  "cum_in_m3": 154455.93,
+  "steps": 116,
+  "pass": true,
+  "title": "3-D hillslope with terrain-following layers and cell-by-cell POLARIS soils",
+  "seconds": 17.0
+ },
+ "t12": {
+  "steady_rms_head_m": {
+   "10": 0.0022347520705727963,
+   "20": 0.0006296270548068266,
+   "40": 0.00017593102205529156
+  },
+  "cell_size_m": {
+   "10": 0.10425720702853739,
+   "20": 0.05277798139692595,
+   "40": 0.02672612419124244
+  },
+  "order": [
+   1.8607806758198522,
+   1.873805372792027
+  ],
+  "balance_percent": 1.9659643e-08,
+  "largest_difference_from_one_process_m": {
+   "p4": 2.220446049250313e-16,
+   "omp4": 0.0,
+   "ilu": 2.220446049250313e-16,
+   "line": 2.220446049250313e-16,
+   "picard": 2.6756374893466273e-14
+  },
+  "pass": true,
+  "title": "Voronoi grid: 3-D wetting, Gardner soil, exact solution (after Tracy, 2006)",
+  "seconds": 40.4
+ },
+ "t13": {
+  "peak_tvd": 0.13093346016335264,
+  "rms_over_peak_tvd": 0.04776368887402818,
+  "centre_error_m_tvd": 0.009469315532097167,
+  "mass_error_percent_tvd": -6.217248937900877e-13,
+  "variance_along_across_tvd": [
+   7.631869650731853,
+   0.9265653234151315
+  ],
+  "peak_central": 0.1656965397279841,
+  "rms_over_peak_central": 0.02974096581475841,
+  "centre_error_m_central": 0.007070153148612299,
+  "mass_error_percent_central": -1.0946799022804043e-11,
+  "variance_along_across_central": [
+   7.396639567864051,
+   0.7409761770836859
+  ],
+  "flow_error_percent": 2.216404255125397e-06,
+  "variance_along_across_exact": [
+   7.397144358340615,
+   0.7405293600650665
+  ],
+  "peak_exact": 0.18843174577625998,
+  "pass": true,
+  "title": "Voronoi grid: 3-D plume in uniform flow, exact solution",
+  "seconds": 20.9
+ },
+ "t14": {
+  "area_km2": 2.0146,
+  "exact_area_km2": 2.0,
+  "stream_km": 2.121248916810281,
+  "columns": 654,
+  "grid_area_error_percent": 0.7325000000000026,
+  "still_water_head_change_m": 3.552713678800501e-15,
+  "still_water_largest_velocity_m_per_d": 0.0,
+  "balance_percent": 1.4573289e-06,
+  "pass": true,
+  "title": "Watershed, streams and Voronoi grid from only a DEM and an outlet",
+  "seconds": 2.5
+ },
+ "t15": {
+  "largest_head_difference_m": 1.8650750027715546e-08,
+  "transpiration_difference_percent": 1.3200018189607476e-06,
+  "transpiration_mm": [
+   [
+    30.3,
+    99.0,
+    165.0
+   ],
+   [
+    0.0,
+    150.0,
+    73.1
+   ]
+  ],
+  "balance_percent": 3.2791436e-08,
+  "pass": true,
+  "title": "Rooting depth and plant demand by column, on two processes, against single columns",
+  "seconds": 2.3
+ },
+ "t16": {
+  "flow_m_per_d": 0.001492805,
+  "exact_flow_m_per_d": 0.0014928046814354828,
+  "flow_error_percent": 2.1339999878300375e-05,
+  "share_error": 0.0,
+  "rain_mm": [
+   23.0,
+   23.0
+  ],
+  "demand_mm": [
+   9.000000000000002,
+   9.000000000000002
+  ],
+  "hourly_periods": 8,
+  "pass": true,
+  "title": "Thin clay bed inside a thick model layer, and rain of hourly and daily weather",
+  "seconds": 0.5
+ },
+ "t17": {
+  "rms_percent_of_peak": {
+   "kinematic 50": 2.547776597151909,
+   "kinematic 200": 0.8138136318707044,
+   "diffusive 50": 2.563144077723985,
+   "diffusive 200": 0.8431130845375752
+  },
+  "peak_error_percent": {
+   "kinematic 50": 0.0,
+   "kinematic 200": 0.0,
+   "diffusive 50": 0.0,
+   "diffusive 200": 0.0
+  },
+  "balance_percent": 1.1930204e-09,
+  "pass": true,
+  "title": "Runoff from a sloping plane, exact kinematic-wave solution",
+  "seconds": 1.8
+ },
+ "t18": {
+  "rms_percent_of_peak": {
+   "saturation excess, water table 0.5 m": 0.009127806412401563,
+   "saturation excess, water table 1.0 m": 0.0969489578936131,
+   "infiltration excess, water table 1.0 m": 0.02355742118175885,
+   "tilted V catchment": 0.7208183878089929
+  },
+  "balance_percent": 4.8962757e-08,
+  "pass": true,
+  "title": "Overland flow and soil together, against ParFlow (hillslope of Kollet and Maxwell, 2006, and a V catchment)",
+  "seconds": 20.6
+ },
+ "t19": {
+  "balance_percent": 1.3096256e-05,
+  "solute_error_percent": 4.5049738e-11,
+  "closure_mm": 2.2228245402544644e-05,
+  "snow_and_canopy_against_separate_sum_mm": 2.983724378680108e-13,
+  "map_against_total_mm": 4.220018936962333e-06,
+  "one_or_four_processes_mm": 5.1317608651402224e-06,
+  "cycle_mm": {
+   "square": {
+    "precipitation": 162.0,
+    "snowfall": 36.0,
+    "canopy_evap": 4.5,
+    "snowmelt": 36.0,
+    "infiltration": 99.47,
+    "exfiltration": 3.52,
+    "recharge": 50.93,
+    "soil_evap": 29.51,
+    "open_water_evap": 4.49,
+    "transpiration": 91.5,
+    "stream_outflow": 57.05,
+    "net_to_surface": 157.5,
+    "irrigation": 0.0,
+    "discharges": 0.0,
+    "withdrawals": 0.0,
+    "canopy gain": 0.0,
+    "snow gain": 0.0,
+    "surface_water gain": 0.0,
+    "soil_water gain": 85.84,
+    "groundwater gain": -110.89
+   },
+   "voronoi": {
+    "precipitation": 162.0,
+    "snowfall": 36.0,
+    "canopy_evap": 4.5,
+    "snowmelt": 36.0,
+    "infiltration": 99.03,
+    "exfiltration": 1.68,
+    "recharge": 51.06,
+    "soil_evap": 29.84,
+    "open_water_evap": 4.16,
+    "transpiration": 91.5,
+    "stream_outflow": 55.86,
+    "net_to_surface": 157.5,
+    "irrigation": 0.0,
+    "discharges": 0.0,
+    "withdrawals": 0.0,
+    "canopy gain": 0.0,
+    "snow gain": 0.0,
+    "surface_water gain": 0.12,
+    "soil_water gain": 84.52,
+    "groundwater gain": -108.51
+   }
+  },
+  "pass": true,
+  "title": "The whole hydrologic cycle: rain, snow, canopy, runoff, soil, groundwater and solute on both kinds of grid",
+  "seconds": 20.7
+ },
+ "t20": {
+  "flow_error_percent": {
+   "open": 0.009995894034386943,
+   "low": 0.0006335010533042862,
+   "flood": 5.6637431344874756e-05,
+   "flood3": 5.6637432610529004e-05,
+   "voronoi": 5.663743254391562e-05
+  },
+  "balance_percent": 1.0091938e-07,
+  "one_or_three_processes_m": 1.6431300764452317e-14,
+  "voronoi_against_square_m": 3.774758283725532e-15,
+  "raised_by_the_culvert_m": 0.14837400305835236,
+  "pass": true,
+  "title": "A culvert under a road: head loss, water over the road, and the same result on 1 and 3 processes and on a Voronoi grid",
+  "seconds": 1.9
+ },
+ "t21": {
+  "volume_error_percent": {
+   "irrigation": 9.99999993922529e-07,
+   "discharges": 1.0000000161269895e-06,
+   "withdrawals": 1.0000000161269895e-06
+  },
+  "one_or_three_processes_m": 7.764712035146504e-08,
+  "balance_percent": 1.3320488e-05,
+  "dry_stream_gives_m3_of_25000_asked": 1957.0420033738026,
+  "pass": true,
+  "title": "Irrigation, a discharge into a stream and withdrawals: given volumes against the balance, a stream that runs dry, and 1 against 3 processes",
+  "seconds": 1.1
+ },
+ "t22": {
+  "want_m3_d": 9000.0,
+  "error_percent": {
+   "square": 0.0,
+   "three": 0.0,
+   "voronoi": 0.0,
+   "voronoi3": 0.0
+  },
+  "column_only_percent": 67.52551111111111,
+  "balance_percent": 6.8310171e-06,
+  "pass": true,
+  "title": "A gauge that counts the water of the whole valley: steady rain, a stream that leaves its banks, on 1 and 3 processes and on a Voronoi grid",
+  "seconds": 2.2
+ },
+ "t23": {
+  "nitrate_rms_mg_l": 0.00324402333035452,
+  "chloride_against_single_solute_mg_l": 0.0,
+  "front_mg_l": [
+   1.0356536662372594e-05,
+   6.9999994078747845
+  ],
+  "quality_error_percent": 1.566911e-12,
+  "pass": true,
+  "title": "Water quality in groundwater: loss of nitrate at a constant rate against the exact solution, and chloride against the single solute",
+  "seconds": 1.3
+ },
+ "t24": {
+  "two_beds_oxygen_rms": 0.01008709357975121,
+  "two_beds_lowest_oxygen": [
+   5.126023782073995,
+   5.128868060984875
+  ],
+  "depth_m": 0.472081501653907,
+  "velocity_m_s": 0.3389245277339831,
+  "lowest_oxygen": [
+   5.126023782073636,
+   5.128868060984875
+  ],
+  "oxygen_rms": 0.010403430169422046,
+  "bod_rms": 0.010879696590172502,
+  "nitrate_rms": 0.00029344650419742594,
+  "chloride_worst": 2.8208546609675977e-12,
+  "one_or_three_processes": 3.460343123151688e-12,
+  "quality_error_percent": 6.8919762e-14,
+  "pass": true,
+  "title": "Water quality in a stream: oxygen and BOD below a discharge against Streeter and Phelps (1925)",
+  "seconds": 4.5
+ },
+ "t25": {
+  "quality_error_percent": 2.7532267e-08,
+  "nitrogen_pools_g": 0.01255426465650089,
+  "harvest_share_error": 1.1102230246251565e-16,
+  "applied_error_percent": 1.1041862535421387e-08,
+  "one_or_three_processes_mg_l": 1.6306203018512377e-05,
+  "leaving_g_m2": {
+   "square": {
+    "no3": 1.1521,
+    "cl": 1.018,
+    "do": 2.0937,
+    "bod": 0.1088
+   },
+   "voronoi": {
+    "no3": 1.2973,
+    "cl": 1.1443,
+    "do": 2.0411,
+    "bod": 0.1083
+   },
+   "bare": {
+    "no3": 0.2152,
+    "cl": 0.0918,
+    "do": 2.0256,
+    "bod": 0.1062
+   }
+  },
+  "transpiration_mm": {
+   "square": 164.16,
+   "square3": 164.16,
+   "voronoi": 159.42,
+   "bare": 172.8
+  },
+  "lowest_mg_l": -2.6154310870861744e-06,
+  "pass": true,
+  "title": "Fertilizer, crops, harvest and regrowth on a field beside a stream: the nitrogen and chloride budgets, on 1 and 3 processes and on a Voronoi grid",
+  "seconds": 7.6
+ },
+ "t26": {
+  "depth_error_mm": {
+   "narrow": 0.009264208967185716,
+   "wide_flow": 0.018885803130030965,
+   "steep_banks": 0.03590642929762744,
+   "v_like": 0.009506523213409501,
+   "polygons": 0.009264208968962073,
+   "wide rectangle": 0.020501163211283924
+  },
+  "storage_error_percent": {
+   "narrow": 0.9578221872032056,
+   "wide_flow": 0.38800248161254824,
+   "steep_banks": 0.5255140851924134,
+   "v_like": 0.07280605562450804
+  },
+  "balance_percent": 2.428785e-08,
+  "one_or_three_processes_m": 4.773959005888173e-15,
+  "culvert_flow_error_percent": 2.6023958010767956e-05,
+  "head_behind_culvert_m": 1.1315553690218607,
+  "pass": true,
+  "title": "Trapezoidal streams: depth, storage and a culvert against Manning's formula, on both kinds of grid",
+  "seconds": 3.4
+ },
+ "t27": {
+  "exact_fit": 0.0,
+  "fit_with_noise_and_floods": [
+   4.58,
+   2.11
+  ],
+  "survey_area_error_percent": 0.003999997462578175,
+  "value_at_section": [
+   3.0000000000000004,
+   1.0,
+   1.0
+  ],
+  "columns_set": [
+   3,
+   24
+  ],
+  "pass": true,
+  "title": "Known channel sections: trapezoids from surveys and discharge measurements, and their reach along the streams",
+  "seconds": 0.0
+ }
+}

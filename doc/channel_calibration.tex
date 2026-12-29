@@ -1,0 +1,34 @@
+\subsection{What trapezoidal channels change in a calibration}\label{sec:shape}
+The Little Pee Dee model of the last example was calibrated again, once with rectangular streams and once with trapezoids. Grid, weather, soils, rocks, water use and gauges were the same. Only the streams differed:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Rectangles:} the width follows from the drained area, and every bank is 2.46 m high.
+\item \textbf{Trapezoids:} the sections of four USGS stations, with side slopes of 0.8 to 2.9, set 150 of the 1,331 stream columns. The others are estimated from the drained area, with a side slope of 2. The width at the top of the banks is about that of the rectangle, the bed is narrower, and the banks are 0.15 to 3.1 m high.
+\end{itemize}
+At a depth of 1 m the trapezoids carry about a third less water than the rectangles. Small streams also leave their banks sooner. The two effects were not separated, so the results below belong to both together. The fit used the gauge near Dillon in 2024 and 2025, with 32 trials for rectangles and 33 for trapezoids. Trials used a largest time step of half a day, twice that of the example, so their values differ slightly from the ones above.
+\begin{table}[H]\centering\footnotesize\caption{The same watershed with rectangular (R) and trapezoidal (T) channels. The first pair has the factors of the example, the others the best fit with \cd{stream\_n} up to 10 and of all trials. \cd{et} is 0.7 in all}\setlength{\tabcolsep}{4.5pt}\begin{tabular}{lrrrrrr}\toprule &\multicolumn{2}{c}{The example}&\multicolumn{2}{c}{\cd{stream\_n} $\le$ 10}&\multicolumn{2}{c}{All trials}\\ &R&T&R&T&R&T\\\midrule
+\cd{rock\_k}, \cd{stream\_n}&60, 10&60, 10&100, 10&30, 10&100, 28&30, 20\\
+\midrule
+Score of the fit, 2024--2025&0.841&0.840&0.883&0.904&0.907&0.924\\
+Dillon, 2024--2025: Kling-Gupta&0.89&0.83&0.92&0.92&0.93&0.93\\
+Dillon, 2024--2025: Nash-Sutcliffe of logs&0.25&0.68&0.39&0.68&0.72&0.79\\
+Dillon, 2024--2025: Volume, model / measured&1.03&1.03&1.03&1.05&1.03&1.04\\
+Dillon, 2026: Kling-Gupta&0.45&0.77&0.49&0.71&0.58&0.72\\
+Dillon, 2026: Nash-Sutcliffe of logs&$-2.49$&0.48&$-1.60$&0.32&0.34&0.35\\
+Dillon, 2026: Volume, model / measured&0.96&0.95&1.02&0.89&0.99&0.87\\
+Big Shoe Heel Creek, 2024--2025: Kling-Gupta&0.85&0.83&0.84&0.84&0.87&0.86\\
+Big Shoe Heel Creek, 2026: Kling-Gupta&0.46&0.81&0.46&0.80&0.79&0.80\\
+Dillon, largest flood, m$^3$/s (measured 218)&261&189&218&241&235&251\\
+Dillon, 2026: Spread, model / measured&1.53&1.16&1.50&1.20&1.40&1.21\\
+Dillon, July--November 2026: Correlation&0.76&0.05&0.75&0.05&0.69&0.19\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/channel_shape.png}\caption{Fit with both channel shapes for different factors, and the flow of 2026 with the best factors of each.}\end{figure}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{The fit itself improves only a little,} from a score of 0.91 to 0.92. Calibration can make up for most of the wrong shape.
+\item \textbf{It does so with other factors.} Rectangles need the rock at its highest conductivity: a factor of 200 gives the same result as 100, because every unit has reached \cd{k\_high}. Trapezoids fit best at 30, with poorer results on both sides. An error in the shape of the streams can therefore hide in the conductivity of the ground.
+\item \textbf{The year that was not fitted shows a larger difference.} The Kling-Gupta efficiency near Dillon in 2026 is 0.72 with trapezoids and 0.58 with rectangles, whose floods and dry spells are too extreme. At Big Shoe Heel Creek the two are about equal, 0.80 and 0.79.
+\item \textbf{Trapezoids are not better in everything.} They give 13 percent too little water near Dillon in 2026, and with their best factors they miss most of the small rises from July to November, which rectangles follow better. So much roughness and so much water on the valley floor smooth small storms too strongly on this coarse grid.
+\item \textbf{Roughness matters less.} When \cd{stream\_n} goes from 28 down to 5, with \cd{rock\_k} 60, the efficiency of 2026 drops from 0.54 to 0.17 with rectangles, and only from 0.74 to 0.73 with trapezoids.
+\item \textbf{Low flow gains only without a new fit.} With the factors of the example, rectangles nearly dry the river up in 2026 and trapezoids do not. With the best factors of each shape, the logarithms of the flow fit equally poorly in 2026, 0.34 and 0.35. A finer grid helps more, as the example shows.
+\item \textbf{Evapotranspiration does not depend on the shape.} The best \cd{et} is 0.7 for both. With 0.66 the volume in 2024 and 2025 is about 30 percent too large, with 0.74 about 24 percent too small.
+\end{itemize}
+\textbf{What to do.} Use trapezoids, above all when the model has to work outside the years of the fit. Calibrate again after changing the shape, and don't carry \cd{rock\_k} or \cd{stream\_n} from one shape to the other. Judge the result in years that were not fitted, because the score of the fit hardly tells the shapes apart. The best \cd{stream\_n} here, 20, means a Manning $n$ of 0.9. No channel is that rough; the value stands for swamps, bends and coarse cells. The calibration window stops at 10, which costs little: the score is 0.90 instead of 0.92. Higher values need \cd{trials()} in a notebook. This is one watershed on one coarse grid, so expect other numbers elsewhere. All trials are in \cd{comparison/channel\_shape/trials.csv}.

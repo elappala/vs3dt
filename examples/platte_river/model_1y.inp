@@ -1,0 +1,16 @@
+! Northern High Plains, Platte pilot. Written by build.py
+&simulation title = 'Platte pilot', lunit = 'm', tunit = 'd', munit = 'g', gnx = 130, gny = 85, nz = 22, tmax = 365.25 /
+&grid dx = 1000.0, dy = 1000.0, dz = 1, 2, 3, 4, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, top_file = 'top.bin' /
+&solver weighting = 'upstream', hclose = 1e-5, rclose = 1e-7 /
+&soil nmat = 1, function = 'vg', air_entry = 0.0 /
+&material id = 1, kx = 1.0, ky_ratio = 1.0, kz_ratio = 0.1, ss = 3.280840e-05, por = 0.2, thr = 0.04, alpha = 1.0, n = 2.0 /
+&soil_arrays ksat_file = 'ksat.bin', por_file = 'por.bin', thr_file = 'thr.bin' /
+&initial kind = 'head', head_file = 'head0.bin' /
+&surface wave = 'kinematic', manning_file = 'n.bin', outlet_width_file = 'outw.bin', outlet_slope = 0.001, slope_min = 1e-6, gauges = 2, 48, 21, 43, 51, 39, 85, 45, 111, 54, 130, 71, 98, 85 /
+&output tout = 365.25, vtk = .false., each_period = .false. /
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/001.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/002.txt
+END

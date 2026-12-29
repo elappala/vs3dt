@@ -1,0 +1,88 @@
+\section{Streamflow gauges, culverts and water use}\label{sec:use}
+Window 8 of the guided setup has a tick box for each of these three. In the notebook the settings are \cd{USGS\_GAUGE}, \cd{CULVERTS} and \cd{WATER\_USE}. They need overland flow.
+
+\subsection{Gauges of the USGS}
+The setup finds the stream gauges in and around the watershed, with the National Water Information System of the USGS. A gauge is used for a comparison if it lies inside the watershed, on a model stream that drains between 0.75 and 1.33 times the area given by the USGS. The gauge with the largest area is the one for calibration. Any others are checks. A real gauge measures all the water of its valley, but in the model a flood spreads over several columns. The model therefore counts all surface water that leaves the area above the gauge (\cd{gauge\_area\_file}), and not only the flow in the stream column. Gauges appear on the map, and measured and calculated flow are drawn together. Daily flow is the approved or provisional daily mean, or, where there is none, the mean of the readings of that day if at least half are there. Provisional flows can change later.
+
+\subsection{Culverts}
+Roads and railroads come from the Census Bureau (TIGER). Wherever one crosses a model stream, the program looks at the national 10 m elevations around that place. That model leaves out bridges, but keeps the road fill over culverts. So:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item If no bank stands in the way of the water, the elevation source has already removed the bridge, and nothing is added.
+\item If a bank of 0.3 m or more stands there, a culvert is added, unless the National Bridge Inventory has a bridge at that place.
+\item The size comes from the inventory where it lists the culvert. Otherwise \textbf{the size is an assumption}: as wide as the stream, and at least 0.6 m, and 1.2 m high (\cd{CULVERT\_HIGH\_M}) or as high as the fill allows. The table \cd{data/culverts/culverts.csv} shows which. Put surveyed sizes there.
+\end{itemize}
+A culvert passes $Q=CA\sqrt{2g\,\Delta h}$, where $A$ is the wet part of the opening, $\Delta h$ the fall of the water level through it, and $C=0.65$ includes the losses at entrance and exit. It acts in series with the friction of the stream. Water above the height of the road flows over it. Several culverts between the same two columns act side by side. Blocked, damaged or gated culverts are not represented.
+
+\subsection{Irrigation, wastewater and discharges}
+The sources follow the state or states that the watershed touches. Each part of a watershed uses the source of its own state.
+\begin{small}\begin{longtable}{>{\raggedright}p{1.25in}>{\raggedright}p{2.6in}>{\raggedright\arraybackslash}p{2.3in}}\caption{Sources of water use}\\\toprule Where&Source&What it gives\\\midrule\endhead
+Irrigation, South Carolina&Annual water use report, Department of Environmental Services&Reported use of wells and surface water by county and month, 2023\\
+Irrigation, North Carolina&Water Withdrawal and Transfer Registration, for farms that use a million gallons a day or more&Reported use of each farm by month. The rest is the USGS estimate\\
+Irrigation, California&Reports of water rights, State Water Resources Control Board&Reported diversions from streams by month. Wells are the USGS estimate\\
+Irrigation, other states&USGS, crop irrigation of each small watershed (HUC12), means of 2011--2020&\textbf{Modeled estimate}, not reports\\\midrule
+Wastewater on land, North Carolina&Non-discharge permits, Department of Environmental Quality, and its 2010 summary of applied volumes&Place of each permit; volume of 2010, used for every year\\
+Wastewater on land, other states&None is read&Use your own table\\\midrule
+Discharges into streams, all states&Discharge monitoring reports of NPDES permits, EPA ECHO, flow (parameter 50050)&Mean flow of each month and outfall. The permitted flow, marked as such, if a plant reported no flow at all\\\bottomrule\end{longtable}\end{small}
+The data are kept in the folder \cd{data/water\_use}, in tables for irrigation, land application and discharges, with the source of every line. Edit them, or put your own tables there, and run the model again: tables that are there are not read again.
+
+\textbf{How it reaches the model.} County and HUC12 totals are shared by cropland (class 82 of the National Land Cover Database): the part of the county's cropland that lies in the watershed gets that part of the county's irrigation, spread over the cells by their area of cropland. Water applied to land enters like rain, below the leaves. Stream withdrawals leave the largest streams of the same county or HUC12. Wells are taken to reach below the model, so their water is new to it; with \cd{WELLS = "model"} it leaves the lowest layer instead. Discharges go into the stream at the outfall. When a stream or a cell runs dry, the withdrawal fades out: below a depth of 5 cm in a stream, and below 1 m of water above the floor of a cell in the ground. The budget then shows what was really taken.
+
+\textbf{Limits.} Reported use is by county and month, so the place and the day of irrigation are not known. Use below the reporting limit of a state is missing from its reports. Where a year has no report, the mean of the years that have one is used.
+
+\section{Calibration}\label{sec:cal}
+Calibration changes a few factors until the calculated streamflow resembles the measured flow. Window 9 of the guided setup runs it, or in Python:
+\begin{lstlisting}[language=Python]
+import vs3dt_calibrate as vc
+case = vc.Case("runs/my_area")                       # a finished run that has a gauge
+best = vc.calibrate(case, fit=(2024, 2025), check=(2026, 2026), rounds=2)
+vc.plot_fit(case, best, (2024, 2025), (2026, 2026))
+\end{lstlisting}
+
+\subsection{Method}
+\textbf{Factors.} Seven numbers multiply the values that the sources gave. The pattern from place to place stays as the sources have it.
+\begin{table}[H]\centering\small\caption{Calibration factors}\begin{tabular}{l>{\raggedright}p{2.6in}>{\raggedright\arraybackslash}p{2.5in}}\toprule Factor&Multiplies&Range\\\midrule
+\cd{et}&Demand of plants and bare soil&0.5 to 1.2\\
+\cd{roots}&Rooting depth&0.3 to 1.5\\
+\cd{soil\_k}&Conductivity of the soil&From the 5 to the 95 percent map of POLARIS, median of the area\\
+\cd{rock\_k}&Conductivity below the soil&0.01 to 100, but each unit stays between its \cd{k\_low} and \cd{k\_high}\\
+\cd{rock\_por}&Porosity below the soil&0.6 to 1.8\\
+\cd{land\_n}&Manning roughness of the land&0.3 to 10\\
+\cd{stream\_n}&Manning roughness of the streams&0.5 to 10\\\bottomrule\end{tabular}\end{table}
+
+\textbf{Measure of fit.} The Kling-Gupta efficiency (Gupta and others, 2009) is \[\mathrm{KGE}=1-\sqrt{(r-1)^2+(a-1)^2+(b-1)^2}\] Here $r$ is the correlation of daily flows, $a$ the ratio of their standard deviations and $b$ the ratio of their volumes, model over measured. A perfect fit is 1. The search makes the mean of two values as large as it can: the KGE of the flow, which floods dominate, and the KGE of its square root, which gives low flows more weight. The tables also hold the Nash-Sutcliffe efficiency, for the flow and for its logarithm.
+
+\textbf{Search.} A pattern search needs no derivatives and uses all cores. Each round tries every factor one step up and one step down. It then joins the steps that helped: the best two, the best three, and all. The best run starts the next round. If a round gains less than 0.02, the steps are halved; while the result is still below 0.5, they get longer. In window 9 a second calibration goes on from the first. Every trial runs up to the last year that is judged, on one core, beside the others, and is one line in \cd{calibration/trials.csv}.
+
+\textbf{Check.} Use three groups of years. The first settles the model and is not judged. The second is for the fit. The third is kept aside, and only shows how well the result holds. A second gauge inside the watershed is a check of another kind.
+
+\textbf{Which grid.} Find the factors that set the volume on a coarse grid, where a run is quick. Then run the result on a finer grid and compare the fit there. Roughness and dry-weather flow depend on the cell size, so fit \cd{stream\_n} and \cd{land\_n} again on the grid that you will use.
+
+\subsection{What it can't tell}
+Several sets of factors can fit one gauge equally well. Streamflow says much about the yearly loss to the air, and little about the conductivity of one layer. A factor that ends at the limit of its range points to something missing in the model, not to a measured property. Water levels in wells, where you have them, are the best second test.
+@CALRESULT@
+
+\section{Uncertainty}\label{sec:unc}
+The analysis asks how much the results could differ because soils and rocks are known only within a range. Press \textit{Uncertainty} in window 9, or:
+\begin{lstlisting}[language=Python]
+u = vc.uncertainty(case, best["factors"], fit=(2024, 2025), check=(2026, 2026), n=32)
+vc.plot_uncertainty(case, u, (2024, 2025))
+\end{lstlisting}
+
+\subsection{Method}
+\textbf{Soils.} POLARIS gives, for each 30 m cell and depth, a distribution and not one value. The analysis reads its 5 and 95 percent maps for conductivity, $\alpha$, $n$ and porosity. In every model cell the standard deviation is the distance between the two divided by 3.29, on a logarithmic scale except for $n$. The 5 percent maps hold some impossible values ($n$ below 1), so $n$ is kept at 1.05 or above, and the standard deviations have upper limits: 1.5 for $\ln K$, 1 for $\ln\alpha$, 0.3 for $n$ and 0.25 for the logarithm of porosity.
+
+\textbf{Rocks.} The table of geologic units has \cd{k\_low} and \cd{k\_high} for each unit. For values from the rock type, they are one standard deviation below and above the mean of many published measurements and models (Gleeson and others, 2011). \textbf{They describe a rock type anywhere, not your site.} Replace them if you have local tests. A unit without a range gets a factor of 10 as its standard deviation.
+
+\textbf{Draws.} Latin hypercube sampling (McKay and others, 1979) takes $n$ sets of five numbers: conductivity, $\alpha$, $n$ and porosity of the soil, and conductivity of the rock. It covers the range of each one evenly. One number moves a property up or down over the whole watershed, by the standard deviation of each cell. This gives wide bands, because errors that differ from place to place would partly cancel. The soil stays between the 5 and 95 percent maps, and the rock between \cd{k\_low} and \cd{k\_high}. The five properties are drawn independently, although in nature they are related. The conductivities start from the values of the sources, not the calibrated ones. The other factors stay as calibrated.
+
+\textbf{Two bands.} The first holds the middle 90 percent of all draws: what is open if only the soil and rock data are used. The second holds only draws that also fit the gauge, with a KGE no more than 0.2 below that of the calibrated model, and never below 0.3. If fewer than three draws do, there is no second band. This follows the idea of GLUE (Beven and Binley, 1992). The limit of 0.2 is a choice (\cd{least}), so the second band is a range of acceptable models and not a statistical confidence interval.
+
+\textbf{Which input matters.} The rank correlation of each of the five numbers with yearly streamflow, low flow, peak flow and KGE. Near 1 or $-1$ it matters much; near 0, little. With 32 draws, values between about $-0.35$ and $0.35$ may be chance.
+
+\subsection{What the bands leave out}
+Rain, evapotranspiration, roots, roughness, culvert sizes, water use, the thickness of the layers, the grid and the gauge itself are not varied. Real uncertainty is therefore larger than the bands. If measured flow often lies outside the first band, soils and rocks alone don't explain the misfit.
+
+\subsection{Files}
+In \cd{runs/<name>/calibration}: \cd{trials.csv} (every run), \cd{best.json} and \cd{best\_flow.csv} (calibrated factors, fit and flow), \cd{draws.csv}, \cd{bands.csv} (daily bands), \cd{balance.csv} (water balance with its range) and \cd{importance.csv}. The figures are in \cd{plots}.
+@UNCRESULT@
+

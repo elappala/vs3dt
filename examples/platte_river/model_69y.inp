@@ -1,0 +1,424 @@
+! Northern High Plains, Platte pilot. Written by build.py
+&simulation title = 'Platte pilot', lunit = 'm', tunit = 'd', munit = 'g', gnx = 130, gny = 85, nz = 22, tmax = 25202.25 /
+&grid dx = 1000.0, dy = 1000.0, dz = 1, 2, 3, 4, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, top_file = 'top.bin' /
+&solver weighting = 'upstream', hclose = 1e-5, rclose = 1e-7 /
+&soil nmat = 1, function = 'vg', air_entry = 0.0 /
+&material id = 1, kx = 1.0, ky_ratio = 1.0, kz_ratio = 0.1, ss = 3.280840e-05, por = 0.2, thr = 0.04, alpha = 1.0, n = 2.0 /
+&soil_arrays ksat_file = 'ksat.bin', por_file = 'por.bin', thr_file = 'thr.bin' /
+&initial kind = 'head', head_file = 'head0.bin' /
+&surface wave = 'kinematic', manning_file = 'n.bin', outlet_width_file = 'outw.bin', outlet_slope = 0.001, slope_min = 1e-6, gauges = 2, 48, 21, 43, 51, 39, 85, 45, 111, 54, 130, 71, 98, 85 /
+&output tout = 365.25, 730.50, 1095.75, 1461.00, 1826.25, 2191.50, 2556.75, 2922.00, 3287.25, 3652.50, 4017.75, 4383.00, 4748.25, 5113.50, 5478.75, 5844.00, 6209.25, 6574.50, 6939.75, 7305.00, 7670.25, 8035.50, 8400.75, 8766.00, 9131.25, 9496.50, 9861.75, 10227.00, 10592.25, 10957.50, 11322.75, 11688.00, 12053.25, 12418.50, 12783.75, 13149.00, 13514.25, 13879.50, 14244.75, 14610.00, 14975.25, 15340.50, 15705.75, 16071.00, 16436.25, 16801.50, 17166.75, 17532.00, 17897.25, 18262.50, 18627.75, 18993.00, 19358.25, 19723.50, 20088.75, 20454.00, 20819.25, 21184.50, 21549.75, 21915.00, 22280.25, 22645.50, 23010.75, 23376.00, 23741.25, 24106.50, 24471.75, 24837.00, 25202.25, vtk = .false., each_period = .false. /
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/001.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/002.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/003.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/004.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/005.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/006.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/007.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/008.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/009.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/010.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/011.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/012.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/013.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/014.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/015.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/016.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/017.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/018.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/019.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/020.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/021.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/022.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/023.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/024.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/025.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/026.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/027.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/028.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/029.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/030.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/031.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/032.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/033.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/034.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/035.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/036.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/037.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/038.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/039.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/040.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/041.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/042.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/043.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/044.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/045.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/046.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/047.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/048.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/049.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/050.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/051.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/052.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/053.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/054.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/055.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/056.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/057.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/058.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/059.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/060.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/061.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/062.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/063.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/064.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/065.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/066.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/067.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/068.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/069.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/070.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/071.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/072.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/073.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/074.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/075.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/076.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/077.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/078.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/079.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/080.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/081.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/082.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/083.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/084.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/085.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/086.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/087.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/088.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/089.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/090.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/091.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/092.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/093.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/094.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/095.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/096.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/097.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/098.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/099.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/100.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/101.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/102.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/103.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/104.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/105.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/106.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/107.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/108.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/109.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/110.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/111.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/112.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/113.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/114.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/115.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/116.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/117.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/118.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/119.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/120.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/121.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/122.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/123.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/124.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/125.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/126.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/127.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/128.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/129.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/130.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/131.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/132.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/133.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/134.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/135.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/136.txt
+END
+&period tper = 152.1875, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/137.txt
+END
+&period tper = 213.0625, dt0 = 15.21875, dtmax = 15.21875, dtmin = 1e-6, clear = .true. /
+FILE flux/138.txt
+END

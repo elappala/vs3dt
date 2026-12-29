@@ -1,0 +1,371 @@
+! Little Washita, matched to the ParFlow short-course example. Written by build_vs3dt.py
+&simulation title = 'Little Washita clm_own', lunit = 'm', tunit = 'h', munit = 'g', gnx = 64, gny = 32, nz = 10, tmax = 120.0 /
+&grid dx = 1000.0, dy = 1000.0, dz = 0.1, 0.3, 0.6, 1, 5, 10, 25, 50, 100, 1000, top_file = 'top.bin', active_file = 'active.bin' /
+&solver weighting = 'upstream', hclose = 1e-6, rclose = 1e-8 /
+&soil nmat = 1, function = 'vg', air_entry = 0.0 /
+&material id = 1, kx = 0.02, ky_ratio = 1.0, kz_ratio = 1.0, ss = 0.0001, por = 0.33, thr = 0.0, alpha = 1.0, n = 3.0 /
+&soil_arrays ksat_file = 'ksat.bin', por_file = 'por.bin', thr_file = 'thr.bin', alpha_file = 'alpha.bin', n_file = 'n.bin' /
+&initial kind = 'head', head_file = 'head0.bin' /
+&surface wave = 'kinematic', manning_file = 'n_manning.bin', outlet_width_file = 'outlet_width.bin', outlet_slope = 0.001, canopy_file = 'canopy.bin', precip_factor_file = 'rain_factor.bin' /
+&output tout = 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0, 27.0, 28.0, 29.0, 30.0, 31.0, 32.0, 33.0, 34.0, 35.0, 36.0, 37.0, 38.0, 39.0, 40.0, 41.0, 42.0, 43.0, 44.0, 45.0, 46.0, 47.0, 48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0, 56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0, 64.0, 65.0, 66.0, 67.0, 68.0, 69.0, 70.0, 71.0, 72.0, 73.0, 74.0, 75.0, 76.0, 77.0, 78.0, 79.0, 80.0, 81.0, 82.0, 83.0, 84.0, 85.0, 86.0, 87.0, 88.0, 89.0, 90.0, 91.0, 92.0, 93.0, 94.0, 95.0, 96.0, 97.0, 98.0, 99.0, 100.0, 101.0, 102.0, 103.0, 104.0, 105.0, 106.0, 107.0, 108.0, 109.0, 110.0, 111.0, 112.0, 113.0, 114.0, 115.0, 116.0, 117.0, 118.0, 119.0, 120.0, vtk = .false. /
+&et npv = 1, etcyc = 1000.0, pev = 0.0, pet = 0.0, sres = 20.0, ha = -100.0, rtdep = 1.0, rtbot = 0.5, rttop = 3.0, hroot = -80.0, rtdep_file = 'roots.bin', pet_factor_file = 'pet_factor.bin', pev_factor_file = 'pev_factor.bin' /
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.13310614e-04, pet_now = 1.13310614e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 8.61041312e-05, pet_now = 8.61041312e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 6.37241259e-05, pet_now = 6.37241259e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.28785408e-05, pet_now = 4.28785408e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.45394357e-05, pet_now = 4.45394357e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.58279702e-05, pet_now = 4.58279702e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.67500615e-05, pet_now = 4.67500615e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.36008253e-05, pet_now = 4.36008253e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.04399966e-05, pet_now = 4.04399966e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.72508009e-05, pet_now = 3.72508009e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.98011682e-05, pet_now = 2.98011682e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.27360499e-05, pet_now = 2.27360499e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.60949092e-05, pet_now = 1.60949092e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 7.31856837e-05, pet_now = 7.31856837e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.83804919e-04, pet_now = 1.83804919e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.17186501e-04, pet_now = 3.17186501e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.46010983e-04, pet_now = 4.46010983e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.61668461e-04, pet_now = 5.61668461e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 8.49599989e-08, evap = .true., plants = .true., pev_now = 6.50723767e-04, pet_now = 6.50723767e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 6.54965408e-04, pet_now = 6.54965408e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 6.20078449e-04, pet_now = 6.20078449e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.42728051e-04, pet_now = 5.42728051e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.04587511e-04, pet_now = 4.04587511e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.70602092e-04, pet_now = 2.70602092e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 9.11228088e-05, pet_now = 9.11228088e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 7.22033983e-05, pet_now = 7.22033983e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.97816667e-05, pet_now = 5.97816667e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.77545624e-05, pet_now = 4.77545624e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.70036819e-05, pet_now = 4.70036819e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.53218550e-05, pet_now = 4.53218550e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.27222146e-05, pet_now = 4.27222146e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.60206003e-05, pet_now = 3.60206003e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.84146194e-05, pet_now = 2.84146194e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.99196929e-05, pet_now = 1.99196929e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.32250387e-05, pet_now = 1.32250387e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 6.83105510e-06, pet_now = 6.83105510e-06, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 7.48890400e-07, pet_now = 7.48890400e-07, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.87446790e-05, pet_now = 5.87446790e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.79545368e-04, pet_now = 1.79545368e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.18819273e-04, pet_now = 3.18819273e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.46441053e-04, pet_now = 4.46441053e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.56434636e-04, pet_now = 5.56434636e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 6.08115353e-04, pet_now = 6.08115353e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 6.13425950e-04, pet_now = 6.13425950e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.84166713e-04, pet_now = 5.84166713e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.98326921e-04, pet_now = 4.98326921e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.63938664e-04, pet_now = 3.63938664e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.31978665e-04, pet_now = 2.31978665e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 7.54998455e-05, pet_now = 7.54998455e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 6.13638230e-05, pet_now = 6.13638230e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.08556066e-05, pet_now = 5.08556066e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.04428141e-05, pet_now = 4.04428141e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.48404681e-05, pet_now = 3.48404681e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.99345798e-05, pet_now = 2.99345798e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.55154627e-05, pet_now = 2.55154627e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.22384395e-05, pet_now = 2.22384395e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.95345255e-05, pet_now = 1.95345255e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.73782667e-05, pet_now = 1.73782667e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.35309529e-05, pet_now = 1.35309529e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.14322367e-05, pet_now = 1.14322367e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 6.99758790e-05, evap = .true., plants = .true., pev_now = 1.11590437e-05, pet_now = 1.11590437e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 5.35593880e-04, evap = .true., plants = .true., pev_now = 5.04665152e-05, pet_now = 5.04665152e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 5.05551761e-05, evap = .true., plants = .true., pev_now = 1.29298577e-04, pet_now = 1.29298577e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 7.10489284e-06, evap = .true., plants = .true., pev_now = 2.31863254e-04, pet_now = 2.31863254e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.20674876e-04, pet_now = 3.20674876e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.99316042e-04, pet_now = 3.99316042e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.04536672e-08, evap = .true., plants = .true., pev_now = 4.55745791e-04, pet_now = 4.55745791e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.74660621e-04, pet_now = 4.74660621e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.72057745e-04, pet_now = 4.72057745e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.50067402e-04, pet_now = 4.50067402e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.31122208e-04, pet_now = 3.31122208e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.15254206e-04, pet_now = 2.15254206e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 7.56118962e-05, pet_now = 7.56118962e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 6.20437637e-05, pet_now = 6.20437637e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.09172966e-05, pet_now = 5.09172966e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.99869594e-05, pet_now = 3.99869594e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 8.62662008e-05, evap = .true., plants = .true., pev_now = 3.19945517e-05, pet_now = 3.19945517e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 9.31329897e-04, evap = .true., plants = .true., pev_now = 2.40771528e-05, pet_now = 2.40771528e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 5.93890044e-04, evap = .true., plants = .true., pev_now = 1.62591096e-05, pet_now = 1.62591096e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 8.40341010e-05, evap = .true., plants = .true., pev_now = 4.36950285e-06, pet_now = 4.36950285e-06, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 5.29145651e-05, evap = .true., plants = .true., pev_now = 0.00000000e+00, pet_now = 0.00000000e+00, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 5.28228802e-05, evap = .true., plants = .true., pev_now = 0.00000000e+00, pet_now = 0.00000000e+00, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 4.49744581e-05, evap = .true., plants = .true., pev_now = 0.00000000e+00, pet_now = 0.00000000e+00, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 2.83836640e-05, evap = .true., plants = .true., pev_now = 1.00910427e-06, pet_now = 1.00910427e-06, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 7.89271280e-06, pet_now = 7.89271280e-06, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.96845594e-06, evap = .true., plants = .true., pev_now = 4.18794126e-05, pet_now = 4.18794126e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.73126591e-04, pet_now = 1.73126591e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.96677428e-06, evap = .true., plants = .true., pev_now = 3.17647154e-04, pet_now = 3.17647154e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.21007956e-06, evap = .true., plants = .true., pev_now = 4.33838793e-04, pet_now = 4.33838793e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 2.10402911e-06, evap = .true., plants = .true., pev_now = 5.39167889e-04, pet_now = 5.39167889e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.29803258e-06, evap = .true., plants = .true., pev_now = 6.22405891e-04, pet_now = 6.22405891e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 2.10402911e-06, evap = .true., plants = .true., pev_now = 6.23096541e-04, pet_now = 6.23096541e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.29803258e-06, evap = .true., plants = .true., pev_now = 5.88035440e-04, pet_now = 5.88035440e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.29803258e-06, evap = .true., plants = .true., pev_now = 5.15698259e-04, pet_now = 5.15698259e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 2.19255556e-06, evap = .true., plants = .true., pev_now = 3.52877381e-04, pet_now = 3.52877381e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.00439050e-04, pet_now = 2.00439050e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.63669461e-06, evap = .true., plants = .true., pev_now = 5.18831689e-05, pet_now = 5.18831689e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 2.23952440e-06, evap = .true., plants = .true., pev_now = 4.13678045e-05, pet_now = 4.13678045e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 2.23952440e-06, evap = .true., plants = .true., pev_now = 3.22264334e-05, pet_now = 3.22264334e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.27703135e-05, pet_now = 2.27703135e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.60096432e-06, evap = .true., plants = .true., pev_now = 1.84323092e-05, pet_now = 1.84323092e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.42367846e-05, pet_now = 1.42367846e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.01939740e-05, pet_now = 1.01939740e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 2.96807290e-06, evap = .true., plants = .true., pev_now = 6.66297191e-06, pet_now = 6.66297191e-06, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.52642381e-06, pet_now = 3.52642381e-06, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 7.07481958e-07, pet_now = 7.07481958e-07, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.99407271e-06, evap = .true., plants = .true., pev_now = 0.00000000e+00, pet_now = 0.00000000e+00, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 0.00000000e+00, pet_now = 0.00000000e+00, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 0.00000000e+00, pet_now = 0.00000000e+00, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.48175380e-05, pet_now = 1.48175380e-05, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 1.01514636e-04, pet_now = 1.01514636e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 1.45576889e-04, evap = .true., plants = .true., pev_now = 2.12937626e-04, pet_now = 2.12937626e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.28367737e-04, pet_now = 3.28367737e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.37316466e-04, pet_now = 4.37316466e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.25473590e-04, pet_now = 5.25473590e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.53065750e-04, pet_now = 5.53065750e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 5.42884259e-04, pet_now = 5.42884259e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 4.88194584e-04, pet_now = 4.88194584e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 3.57406710e-04, pet_now = 3.57406710e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END
+&period tper = 1.0, precip_now = 0.00000000e+00, evap = .true., plants = .true., pev_now = 2.33546759e-04, pet_now = 2.33546759e-04, dt0 = 1.0, dtmax = 1.0, dtmin = 1e-6, clear = .true. /
+EVAP 1 64 1 32 1 1 0
+END

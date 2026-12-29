@@ -1,0 +1,32 @@
+\section{Which new data would help most}\label{sec:advice}
+A calibration can only learn what the measurements show. This analysis says which new measurements would improve it most: where, what to measure, and by which test. Calibrate as far as the present data allow, and then open window 11 of the guided setup, \textit{New data for the calibration} (in ArcGIS Pro: the tool \textit{9b}), or:
+\begin{lstlisting}[language=Python]
+import vs3dt_advice as va
+r = va.recommend("runs/my_area", n=10)
+\end{lstlisting}
+
+\subsection{Method}
+\textbf{Uncertain inputs.} These are the conductivity of the soil in parts of the watershed (three unless you choose otherwise), the conductivity of each rock unit that fills more than 2 percent of the rock, up to five units, and the other factors of the calibration: demand for evapotranspiration, rooting depth, porosity of the rock, roughness of land and streams, and the rates and loads of the water quality. Each starts with a standard deviation: from the 5 and 95 percent maps of POLARIS, from \cd{k\_low} and \cd{k\_high} of the unit, or from the range of the factor in the calibration.
+
+\textbf{Sensitivity.} The model runs once as it is, and with each input a step up and a step down. One run on one core is made for each, side by side. The changes tell how much the water table, streamflow, soil moisture, evapotranspiration and concentrations in every column respond to every input.
+
+\textbf{Worth of a measurement.} The measurement itself needs no value, only a place and an error. With both, Bayes' rule for a linear model gives the uncertainty that would be left after it. This is the data worth of PREDUNC in PEST and of OPR-PPR (Doherty, 2015; Tiedeman and others, 2003). The streamflow of the USGS gauges and the water quality samples that the run holds are counted first. Then the best place and kind is taken, and the search starts again with that measurement in hand. The list therefore holds measurements that add to each other.
+
+\begin{table}[H]\centering\small\caption{Kinds of measurements, and the errors used for them. The first error is shared by all values of one place. The second is that of each value}\begin{tabular}{l>{\raggedright\arraybackslash}p{2.6in}rr}\toprule Kind&Measures&Shared&Each value\\\midrule
+Observation well&Water level&0.30 m&0.10 m\\ Stream gauge&Streamflow&10 \%&15 \%\\ Soil moisture sensors&Water content of the top metre&0.03&0.02\\ Evapotranspiration station&Actual evapotranspiration&10 \%&15 \%\\ Stream samples&Oxygen, nitrate, chloride, BOD, each month&15 \%&30 \%\\ Well samples&The same at the water table, each season&30 \%&30 \%\\ Pumping test&Conductivity of the saturated layers, and storage&0.40 of $\ln K$&\\ Slug test&Conductivity of the layers at the water table&0.95 of $\ln K$&\\ Infiltration tests&Conductivity of the soil&0.45 of $\ln K$&\\\bottomrule\end{tabular}\end{table}
+The errors include what the model cannot follow at one place, so they are larger than those of the instruments. Those of the tests include differences in conductivity from place to place inside a unit. They are choices: change them in \cd{KINDS} of \cd{vs3dt\_advice.py}.
+
+\textbf{Goals.} \textit{All uncertain inputs} serves the calibration as a whole. The others look only at what matters for one result: mean streamflow, low streamflow, recharge or the mean water table.
+
+\subsection{What you get}
+In \cd{runs/<name>/calibration/advice}, and on the map:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \cd{recommendations.csv}, \cd{.gpkg}, \cd{.txt} and \cd{.png}: the list, best first, with place, depth of the screen, how often, the most useful months in runs that cover at least six, what is left of the uncertainty, and which inputs it tells about.
+\item \cd{worth\_<kind>.tif}: how much less uncertainty the first measurement of that kind would leave, at every place. \textbf{A place with nearly the same value does as well}, so choose by access, permission and safety.
+\item \cd{inputs.csv}: each input with its uncertainty from the sources, with today's data, and after the list.
+\end{itemize}
+
+\subsection{How far to trust it}
+The method takes the response of the model as a straight line. Window and text give a measure of how far from straight it is, with a caution above 0.5. In a test on a small watershed (60 columns, 61 days, measure of 0.6), 240 runs with random inputs were used as an independent check. The place that the method chose for a well, a gauge, soil moisture or an evapotranspiration station was 94 to 100 percent as good as the best place in those runs. The gain was too high: 14 percent instead of 8 for the best well. So take the places and their order as a guide, and the percentages as an upper bound.
+
+It can't see what the model lacks: a fault, a drain or a pumping well that nobody entered. It knows nothing of costs, roads or land owners. Do the analysis again when the first new data are in the calibration.

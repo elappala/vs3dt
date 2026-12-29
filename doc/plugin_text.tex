@@ -1,0 +1,33 @@
+\section{The QGIS plugin}\label{sec:plugin}
+The plugin puts VS3DT in the menu and the toolbar of QGIS 3.38 or later, QGIS 4 included. It brings its own copy of the program, the notebook and the guided setup.
+
+\subsection{Install}
+There are two ZIP files in \cd{plugin/dist}. Do not unpack them.
+\begin{table}[H]\centering\small\begin{tabular}{l>{\raggedright\arraybackslash}p{4.3in}}\toprule File&Use\\\midrule
+vs3dt-1.9.0-mac.zip&Mac with Apple silicon. Holds the program ready to run, with the manual\\ vs3dt-1.9.0-source.zip&Any computer. Holds the source, which is compiled on your computer at the first start\\\bottomrule\end{tabular}\end{table}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item In QGIS choose Plugins $>$ Manage and Install Plugins $>$ Install from ZIP.
+\item Click the button with the three dots, choose the ZIP file, and click Install Plugin. QGIS warns that a ZIP can hold harmful code; that is its message for every ZIP file.
+\item If the watershed button does not appear in the toolbar, tick VS3DT under Installed.
+\end{enumerate}
+
+\subsection{The compiler}
+VS3DT is a Fortran program, so each kind of computer needs its own compiled version. The Mac package brings one. If it does not start on your version of macOS, or with the source package, the plugin compiles the source, which takes about 15 seconds on an M4. It needs the free compiler gfortran, once (table below).
+
+If gfortran and MPI are both on the computer, the plugin also makes the version with MPI at the first start, and again after an update. It then starts it once as a test. Where Open MPI asks for a Fortran library that does not fit the computer, such as an old one for Intel processors in \cd{/usr/local/lib}, the plugin links the right one in \cd{bin/lib}. If the program still does not start, the version with threads is used. Large models need it: the 1,000-day warm-up of a model with 93,000 cells took 40 s with four MPI processes, and was not finished after 120 s with four threads. The notebook and the scenarios of window 10 keep a version with MPI of their own in \cd{bin/mpi}, compiled with an Open MPI that they find, and use one process for each fast core. Without Open MPI they use threads.
+\begin{table}[H]\centering\small\begin{tabular}{l>{\raggedright\arraybackslash}p{4.8in}}\toprule Computer&Install gfortran\\\midrule
+Mac&Install Homebrew from \cd{brew.sh}, then in Terminal: \cd{brew install gcc}. For runs with MPI, also: \cd{brew install open-mpi}\\
+Linux&Debian or Ubuntu: \cd{sudo apt install gfortran}. Fedora: \cd{sudo dnf install gcc-gfortran}. For MPI, also the Open MPI development package\\
+Windows&Install MSYS2 from \cd{msys2.org}. In its UCRT64 window: \cd{pacman -S mingw-w64-ucrt-x86\_64-gcc-fortran}. Add \cd{C:\textbackslash msys64\textbackslash ucrt64\textbackslash bin} to the PATH of Windows, and restart QGIS. The version with threads is made\\\bottomrule\end{tabular}\end{table}
+Then choose Plugins $>$ VS3DT $>$ Compile the VS3DT program. Of the QGIS plugin, only the Mac has been tested; the steps for Linux and Windows follow from its design and have not been tried. In ArcGIS Pro on Windows, VS3DT has been tested (section~\ref{sec:arcgis}).
+
+\subsection{Use}
+At the first start the plugin asks for a folder and offers \cd{VS3DT} in your home folder. The program, the notebook and your models (\cd{runs}) are kept there, outside QGIS. If you already have a VS3DT folder, choose it: the plugin then uses that folder as it is and changes nothing in it.
+\begin{table}[H]\centering\small\begin{tabular}{l>{\raggedright\arraybackslash}p{3.6in}}\toprule Plugins $>$ VS3DT&\\\midrule
+Guided setup of a watershed model&The map and the windows of section \ref{sec:guide}. The toolbar button does the same\\ Open a finished run&Maps, contour lines, 3D and globe views, hydrographs and uncertainty (sections \ref{sec:show} to \ref{sec:hydro})\\ Move slices through a run&Cross sections that you move with the mouse (section \ref{sec:slicer})\\ Open the notebook folder&For the notebook, and for models outside the United States\\ Users manual&This manual\\ Compile the VS3DT program&Makes the program from its source again\\ Choose the VS3DT folder&Uses another folder\\\bottomrule\end{tabular}\end{table}
+
+\subsection{Update and remove}
+Install the new ZIP in the same way. Models are not touched. A program file or notebook that you changed is kept beside the new one, with ``(yours)'' in its name. To remove the plugin, use Uninstall in the plugin manager. Your VS3DT folder stays until you delete it.
+
+\subsection{Make the packages}
+\cd{python3 plugin/build\_plugin.py} makes both ZIP files. The version of the plugin is set in that file (\cd{VERSION} and \cd{PATCH}), apart from the version of the Fortran program. The name, e-mail and web addresses in them come from \cd{plugin/settings.json}. With \cd{--public} it also checks what the plugin repository of QGIS asks for: no compiled programs, a license, and links to a public source repository and issue tracker.

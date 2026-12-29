@@ -1,0 +1,114 @@
+{
+ "cells": 51728,
+ "columns": 6466,
+ "days": 61,
+ "net_rain_mm": 310.64900000000006,
+ "VS3DT": {
+  "outflow_mm": 155.3027685248972,
+  "storage_gain_mm": 155.3462314751028,
+  "largest_daily_outflow_mm": 41.14624610459817,
+  "median_depth_to_water_m": 0.11328793213686585,
+  "own_balance_error_percent": 6.4056037e-06,
+  "own_storage_gain_mm": 155.34749149396845
+ },
+ "ParFlow": {
+  "outflow_mm": 155.30067116917692,
+  "storage_gain_mm": 155.34832883082305,
+  "largest_daily_outflow_mm": 41.146043782807645,
+  "median_depth_to_water_m": 0.11328372290929041,
+  "own_outflow_mm": 155.3006711631397,
+  "own_balance_error_percent": 1.943423552101792e-09
+ },
+ "MODFLOW 6": {
+  "outflow_mm": 155.32292613125077,
+  "storage_gain_mm": 155.32607386874926,
+  "largest_daily_outflow_mm": 41.1473890691165,
+  "median_depth_to_water_m": 0.11328724910343602,
+  "own_outflow_mm": 155.3234555201224,
+  "own_balance_error_percent": 0.1339756468874095,
+  "steps": 732
+ },
+ "VS3DT - ParFlow": {
+  "head_rms_m_all_days": 0.0005553471969533595,
+  "head_rms_m_last_day": 0.00011413677934963231,
+  "head_mean_m_last_day": -2.7400049398043333e-05,
+  "head_rms_m_by_layer": [
+   0.0005577000643981873,
+   0.0005580463309025519,
+   0.0005590031934071647,
+   0.0005604268264312821,
+   0.000578851975809356,
+   0.0005823237617330567,
+   0.0005823793442967386,
+   0.0004527029180202027
+  ],
+  "head_within_5cm_percent": 99.99990492513172,
+  "head_99th_percentile_m": 0.002831685811744081,
+  "water_table_rms_m": 0.0001354289283134993,
+  "water_table_within_5cm_percent": 100.0,
+  "daily_outflow_rms_mm": 0.0002809917024882104
+ },
+ "VS3DT - MODFLOW 6": {
+  "head_rms_m_all_days": 0.003687775951443749,
+  "head_rms_m_last_day": 0.004461726582991246,
+  "head_mean_m_last_day": -6.994045409627038e-05,
+  "head_rms_m_by_layer": [
+   0.0006536182773547579,
+   0.0007225124989549055,
+   0.0009816148571349542,
+   0.0015743702074889321,
+   0.004739809787005449,
+   0.005786746044848792,
+   0.0060518099303443085,
+   0.0034393969333561918
+  ],
+  "head_within_5cm_percent": 99.9642518495231,
+  "head_99th_percentile_m": 0.0076989428892036745,
+  "water_table_rms_m": 0.008045837416828723,
+  "water_table_within_5cm_percent": 99.92267244045779,
+  "daily_outflow_rms_mm": 0.0007553950324435905
+ },
+ "ParFlow - MODFLOW 6": {
+  "head_rms_m_all_days": 0.0036544144492255955,
+  "head_rms_m_last_day": 0.004438935180149074,
+  "head_mean_m_last_day": -4.2540404698227054e-05,
+  "head_rms_m_by_layer": [
+   0.00033960949181445867,
+   0.00045705478857110797,
+   0.0008053771708250153,
+   0.0014714532823181606,
+   0.004717051010424742,
+   0.005775127749729584,
+   0.0060400165815798065,
+   0.0034081443383824675
+  ],
+  "head_within_5cm_percent": 99.96444199925968,
+  "head_99th_percentile_m": 0.0076819922101012145,
+  "water_table_rms_m": 0.008036006325319119,
+  "water_table_within_5cm_percent": 99.92267244045779,
+  "daily_outflow_rms_mm": 0.0008525583427821498
+ },
+ "seconds": {
+  "VS3DT, 8 processes": 22.265915870666504,
+  "VS3DT, 4 processes": 20.53071403503418,
+  "VS3DT, 2 processes": 31.600284814834595,
+  "VS3DT, 1 processes": 56.61289715766907,
+  "VS3DT, 8 threads": 24.29039192199707,
+  "VS3DT, 8 processes, ilu": 18.271175861358643,
+  "VS3DT, 8 processes, line": 19.94135808944702,
+  "MODFLOW 6, 1 process": 89.7879388332367,
+  "ParFlow, 8 processes": 101.06875014305115,
+  "ParFlow, 4 processes": 72.89395999908447,
+  "ParFlow, 2 processes": 101.93995690345764,
+  "ParFlow, 1 processes": 183.1861081123352,
+  "ParFlow, 8 processes, every step saved": 100.29800701141357
+ },
+ "VS3DT_largest_head_difference_from_8_processes_m": {
+  "np4": 1.7420376252630376e-09,
+  "np2": 7.393126111310266e-10,
+  "np1": 7.393339274130994e-10,
+  "omp8": 7.39252214998487e-10,
+  "ilu": 0.010225415219877632,
+  "line": 0.01024936298949719
+ }
+}

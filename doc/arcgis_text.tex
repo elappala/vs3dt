@@ -1,0 +1,23 @@
+\section{The ArcGIS Pro toolbox}\label{sec:arcgis}
+The toolbox does in ArcGIS Pro what the plugin does in QGIS, with the same program and the same folder of models. A model that was started in one can be continued in the other. ArcGIS Pro 3 on Windows is needed, without administrator rights. VS3DT's own Python code finds the watershed and the streams and draws the contour lines. Spatial Analyst and 3D Analyst are not needed, also not for the 3D scene.
+
+\subsection{Install}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Unzip \cd{vs3dt-arcgis-1.9.0.zip} to a folder that stays, such as \cd{Documents}. Keep the files of the folder \cd{VS3DT\_ArcGIS} together.
+\item Start ArcGIS Pro and open a project with a map.
+\item Open the Catalog pane (View $>$ Catalog Pane). Right-click \textit{Toolboxes}, choose \textit{Add Toolbox}, and choose \cd{VS3DT.pyt} in that folder.
+\item Open the toolbox, then \textit{4 Program}, and run \textit{Install or update VS3DT}. It makes a folder \cd{VS3DT} at the place that you choose, and tests the program with a short run.
+\item Start with \textit{1. Watershed outlet} under \textit{1 Guided setup}, and follow the numbers.
+\end{enumerate}
+To have it in each new project, right-click the toolbox and choose \textit{Add To New Projects}. To update, unzip the new version over the old folder and run \textit{Install or update VS3DT} again. Models are not touched.
+
+\subsection{Several processors}
+The package holds the program compiled for Windows in two versions. With Microsoft MPI, a free download from Microsoft (\cd{msmpisetup.exe}), VS3DT runs with several processes, as on the Mac. Without it, VS3DT uses threads. On the Platte River example of one year, in Windows on a virtual machine with eight cores, one process took 38 s, two 20 s, four 11 s and eight 9 s, all with the same water balance. Eight threads took 13 s. A real Windows computer will have other times.
+
+\subsection{Tools}
+\begin{table}[H]\centering\small\begin{tabular}{l>{\raggedright\arraybackslash}p{4.6in}}\toprule Group&Tools\\\midrule
+1 Guided setup&Steps 1 to 9 of section~\ref{sec:guide}, \textit{9b} for new data (section~\ref{sec:advice}), and \textit{Continue a model}\\ 2 Finished runs&Open a finished run; contour lines; slices moved with the mouse; 3D or globe view; hydrographs, also at more places\\ 3 Scenarios&Land areas; run a scenario of weather and land; compare the scenarios (section~\ref{sec:manage})\\ 4 Program&Install or update VS3DT\\\bottomrule\end{tabular}\end{table}
+Where the plugin shows a table to edit (geologic units, weather, vegetation), run the tool once to read the values, and open it again: the table then holds them. Cancel stops a step. Maps through time follow the time slider of the map.
+
+\subsection{Notebook}
+\cd{VS3DT\_ArcGIS\_Workflow.ipynb} in the VS3DT folder has the same steps as the notebook for QGIS, and puts its maps in the ArcGIS project. In the Catalog pane, right-click \textit{Notebooks} $>$ \textit{Add Notebook}, and open it. With the name of a model in \cd{SETUP}, it uses what the tools loaded.

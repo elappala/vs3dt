@@ -1,0 +1,159 @@
+\section{Water quality}\label{sec:qual}
+VS3DT carries up to four constituents at once, in the soil, the groundwater, the water on the land and the streams: dissolved oxygen, nitrate (as nitrogen), chloride and BOD. BOD here is the carbonaceous oxygen demand that would be used in the end (ultimate BOD). Five-day values in samples are multiplied by 1.46, which holds for a loss of 0.23 per day. The group \cd{\&quality} turns this on, and does not need \cd{transport=.true.}.
+
+\subsection{What happens to each constituent}
+All four move with the water, spread by dispersion and diffusion, and mix as section \ref{sec:over} describes for a solute. Every rate below changes with the temperature of the water.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{BOD} is used up at the rate \cd{k\_bod\_soil} in the ground and \cd{k\_bod\_water} in surface water, and settles in streams at the speed \cd{v\_settle}. Both uses slow down where oxygen is short, with $O/(O+$\cd{k\_o2}$)$.
+\item \textbf{Oxygen} is used by BOD, by the soil (\cd{soil\_o2}) and by the stream bed (\cd{sod}). Soil water takes up oxygen from the soil air at the rate \cd{k\_air}, times the share of the pores that holds air. Streams take it up through their surface at the speed of O'Connor and Dobbins (1958), $3.93\,u^{0.5}/H^{0.5}$ m/day for velocity $u$ in m/s and depth $H$ in m, times \cd{reaeration}, and never slower than \cd{kl\_min}. Saturation follows the temperature of the water.
+\item \textbf{Nitrate} is lost by denitrification where oxygen $O$ is low. The loss is halved where $O=$ \cd{k\_inhibit}. In the ground the rate \cd{k\_denit\_soil} falls off with depth, as organic carbon does (\cd{carbon\_depth}, \cd{carbon\_deep}), and so does the oxygen use of the soil. In streams the loss is a speed toward the bed, \cd{v\_denit\_water}. Plants take it up with their water, up to \cd{uptake\_max}.
+\item \textbf{Chloride} does not react. It shows whether the paths of the water and the loads are right.
+\end{itemize}
+\textbf{Nitrogen in plants.} What plants take up is kept in an account for each column. Plants pass nitrogen to litter, and litter gives it back as nitrate (\cd{k\_litter}, \cd{k\_mineral}). A harvest takes a share away and leaves a share as residue. There is no separate ammonium: nitrogen that is applied counts as nitrate from the day that it is released.
+
+Reactions are solved together with transport, and implicitly. The constituents are solved one after the other in each step, BOD first and oxygen last.
+
+\subsection{\&quality}\begin{items}
+constituents&all&\cd{'do'}, \cd{'no3'}, \cd{'cl'}, \cd{'bod'}\\
+init\_conc, ground\_conc, rain\_conc&&Four values each, mg/L, always in the order DO, NO3, CL, BOD: at the start, in water that enters below the ground, and in rain. A DO below 0 in rain means saturated\\
+water\_conc&&Four values for each water of \cd{supply\_file}: 1 irrigation, 2 discharges, 3 and up as you like\\
+supply\_water&.false.&A seventh column in \cd{supply\_file} gives the number of the water\\
+land&0&Load of the land, four values, g/m$^2$ a day\\
+no3\_land\_file, cl\_land\_file, bod\_land\_file&&The same by column, from array files\\
+do\_file, no3\_file, cl\_file, bod\_file&&Concentration at the start, by cell\\
+applications\_file&&Fertilizer. First line: number of records. Then: from, until, column, layer, constituent (1 to 4), g/day\\
+harvest\_file&&First line: number of records. Then: time, column, share taken away, share left as residue\\
+uptake&1, 1, 0, 0&Share of the concentration that roots take up with the water, four values. The rest stays in the soil\\
+uptake\_max&none&Highest concentration at which they do, four values\\
+plant\_n, residue\_n&4, 4&Nitrogen in plants and litter at the start, g/m$^2$; also as \cd{plant\_file}, \cd{residue\_file}\\
+temperature&&Mean temperature of the water. Rates are given at 20 $^\circ$C. \cd{water\_temp} in \cd{\&period} replaces it\\
+k\_bod\_soil, k\_bod\_water&0.1, 0.2&1/day\\ v\_settle, v\_denit\_water&0.05, 0.05&m/day\\ k\_denit\_soil&0.02&1/day\\ soil\_o2&0.5&g/m$^3$ of water a day\\ sod&1&g/m$^2$ a day\\ sod\_factor\_file&&Factor on \cd{sod} by column, so that the bed can use more oxygen in some reaches than in others\\ k\_air&20&1/day\\ reaeration, kl\_min&1, 0.5&Factor, and m/day\\ k\_o2, k\_inhibit&0.5, 0.5&mg/L\\ carbon\_depth, carbon\_deep&1, 0.02&m, and share\\ k\_litter, k\_mineral&0.00274&1/day (one per year)\\ leach\_depth&1&Depth at which leaching is counted, m\\\end{items}
+In \cd{\&surface}, \cd{cover\_file} changes the demand of plants and bare soil for a time, for example after a harvest. First line: number of records. Then: from, until, column, factor for plants, factor for soil.
+
+Concentrations, loads and rates of this group are in mg/L, g, m and days in every run. Times are in the units of the run.
+
+\subsection{Output}
+\begin{table}[H]\centering\small\begin{tabular}{l>{\raggedright\arraybackslash}p{4.4in}}\toprule File&Contents\\\midrule
+name\_quality.csv&Concentrations at the gauges and the observation cells, at each step\\ name\_quality\_balance.csv&For each constituent, everything that came in, went out and reacted since the start, in g, and the error\\ name.vsq&Maps of nitrogen and chloride leached, taken up, harvested and applied, g/m$^2$\\ name.vsb&Also holds the fields \cd{DO}, \cd{NO3}, \cd{CL} and \cd{BOD}\\\bottomrule\end{tabular}\end{table}
+
+\subsection{In the guided setup and the notebook}
+Window 7, \textit{Water quality}, is optional. It shows three tables that you can change: what comes in with rain, irrigation and treatment plants; what each land cover adds in a year; and the rates. In the notebook the setting is \cd{QUALITY}.
+
+\textbf{Oxygen demand of the bed at places.} A pond or a swamp uses far more oxygen than a sandy reach. In the notebook, \cd{"sod\_file"} in \cd{QUALITY} names a CSV with the columns \cd{lat}, \cd{lon} and \cd{sod}, in g/m$^2$ a day at 20 $^\circ$C. Each value holds from its place upstream to the next one. Below the last place, the nearest value upstream holds. The calibration changes all of them by the same factor. Values fitted at each station follow the samples there more closely, but say little about reaches without samples: check them by leaving stations out.
+
+\textbf{The loads of the land and the rates are starting values set for VS3DT, not measurements.} Local fertilizer records, septic tanks and livestock can change them several times over. Calibrate them, or replace them. The nitrogen in plants and litter also needs time to settle: use a warm-up of about three years.
+\begin{figure}[H]\centering\includegraphics[width=.62\textwidth]{figures/guide_quality.png}\caption{Window 7, water quality.}\end{figure}
+
+Samples come from the Water Quality Portal of the USGS, the EPA and the states, for the area and the days of the run. Your own samples can be added as a CSV with the columns \cd{date}, \cd{station}, \cd{lat}, \cd{lon}, \cd{constituent} (\cd{do}, \cd{no3}, \cd{cl}, \cd{bod} or \cd{bod5}) and \cd{mg\_l}. A station moves to the nearest stream of the map within 300 m, and a well goes to the layer of its depth; other stations are left out, and the log says how many. A sample below its detection limit is kept: the model has no error there while it is below the limit too. If there are wells, the groundwater starts with their median. After the run, \cd{quality\_compare.csv} holds each sample beside the model, and a figure shows them.
+
+\subsection{Calibration to samples}
+Window 9 lets you choose what the calibration follows: \textit{Streamflow}, \textit{Water quality samples}, or both, each with half of the weight. It works like the calibration to streamflow (section \ref{sec:cal}), with these factors in addition: loss of BOD, denitrification, oxygen use of the stream bed and of the soil, reaeration, and the loads of nitrate, chloride and BOD. A factor is used only if there are samples that depend on it.
+
+\textbf{Do the flow first.} If the flow is wrong, the calibration bends the loads and rates to make up for it. Few samples can be matched by many sets of factors; a good fit to ten samples proves little. @WQCAL@
+
+\section{Weather and land scenarios}\label{sec:manage}
+Window 10 is a step of its own, for a model that is built and calibrated. It gives the model other weather, gives areas a crop, irrigation, fertilizer and harvests, or does both, and runs this as a \textit{scenario}: a copy of the run in \cd{runs/<name>/scenarios/}. The run itself does not change, and you can compare any number of scenarios with it. A scenario with the name of an older one takes its place. More kinds of land management are in section 14 of the notebook (section~\ref{sec:more}).
+
+\subsection{Weather}\label{sec:skies}
+The page \textit{Weather} offers four choices. They hold for the whole watershed. \textit{Show this weather} makes a table and a figure of it before you run.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{As in the run.} Only the land differs.
+\item \textbf{Changed rain, demand and temperature.} The days of the run with a factor on the rain and degrees added to the temperature, the same all year or for each month. The temperature changes snow, melt and the reactions of the water quality. The evaporative demand follows it by the temperature term of the Hargreaves equation, $(T+\Delta T+17.8)/(T+17.8)$, about 3 percent for each $^\circ$C at 15 $^\circ$C, unless you give your own factor. The warm-up keeps the weather of the run. Tick the last box to change it too, for a climate that has lasted.
+\item \textbf{A wet year of the record, day by day.} The model runs through the days of a real wet year, after the same warm-up.
+\item \textbf{A wet year of the record, each month near steady state.} Each month of that year is one long period, 1,000 days at first, with the mean rain and demand of the month. It shows where the water table would settle if that weather lasted.
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=.62\textwidth]{figures/guide_weather_scenario.png}\caption{Window 10, the page of the weather, with a wet year in steady months.}\end{figure}
+
+\textbf{How the wet year is chosen.} The rain of at least the last 30 complete calendar years is read from the rain source of the run: PRISM, gridMET or Daymet, and PRISM in place of hourly AORC and of your own file. The totals are put in order. The 80 percent wet year is the driest year whose rain is at or above that of 80 percent of the years, number 24 of 30. The years are read once and kept in \cd{data/climate/wet\_year\_months.csv}. If gridMET does not answer, the demand of that year is computed from temperatures, and the log says so.
+
+\textbf{Files.} A wet year gives the depth to the water table and its elevation at the end of each month:
+\begin{table}[H]\centering\small\begin{tabular}{l>{\raggedright\arraybackslash}p{3.9in}}\toprule In \cd{scenarios/<scenario>}&\\\midrule
+water\_table\_months.csv, .png&Mean, 10th, 50th and 90th percentile of the depth, mean elevation and flow at the outlet, by month, and maps of the depth\\ water\_table\_columns.csv&Depth and elevation in every column\\ maps/water\_table\_depth\_m.tif&GeoTIFF with twelve bands, one for each month\\ maps/water\_table\_elevation\_m.tif&The same for the elevation\\\bottomrule\end{tabular}\end{table}
+
+\textbf{Is it steady?} With steady months, the table also gives how much the water table still moved in the last tenth of each period, as a mean and at most, and the log warns when the mean of a month is above 2 cm. Then give the periods more days. The table below is from a model of a 20 km$^2$ watershed in North Carolina that is not calibrated. 1,000 days were enough for the wet months from November to March, and not for April to October.
+\begin{table}[H]\centering\small\caption{Mean depth to the water table in the same wet year, m}\begin{tabular}{lrrr}\toprule &Day by day&Steady months&Moved in the last 100 days\\\midrule
+January&3.11&0.35&0.00\\
+February&3.04&0.62&0.00\\
+March&2.90&1.21&0.01\\
+April&2.94&3.66&0.14\\
+May&3.17&5.74&0.11\\
+June&3.23&6.26&0.05\\
+July&3.31&6.72&0.04\\
+August&3.47&7.16&0.04\\
+September&3.46&6.79&0.08\\
+October&3.39&1.83&0.35\\
+November&3.17&0.26&0.00\\
+December&2.95&0.33&0.00\\
+\bottomrule\end{tabular}\end{table}
+The two answer different questions. Day by day, the water table never has time to follow one month, and its mean depth stays between 2.9 and 3.5 m. The steady months show how far each month pulls it.
+
+\textbf{Limits of the steady months.} Steady rain runs off less than storms do, so the water table tends to be too high. There is no snow, and water quality is left out. Irrigation, fertilizer, harvests, wastewater and biosolids belong to dates and are refused; crops work, and so do changes of land cover, cover crops and tillage in the notebook. These scenarios are not in \cd{comparison.csv}, since their sums are not those of a year.
+
+\subsection{Areas}
+An area is one or more kinds of land cover, fields that you draw on the map, or a polygon layer. With both kinds of land cover and fields, only those kinds inside the fields count. A field smaller than the cells gets its share of the nearest cell. The stream itself is never part of an area, but the rest of its column is. A scenario can have several areas, each with its own treatment. An area without any treatment is left out.
+\subsection{Treatments}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Crop.} What is planted on the area (section \ref{sec:crops}).
+\item \textbf{Irrigation.} Choose one of four methods, in mm or inches. \textit{Computed from crop demand}: what the crop asks of each week and the rain does not give, up to a limit that you set. The other three use your own amounts. \textit{Each day}: the same depth on every day of a season, or a CSV with the columns \cd{date} and \cd{amount} for each day by itself. \textit{Each month}: twelve depths, each spread evenly over its month. \textit{Each year}: one depth, spread evenly over a season. The log gives the mean depth that results over the days of the run. The water comes from wells below the model, from its lowest layer, or from the larger streams, and has its own quality. It takes the place of the irrigation that the run already had there, unless you turn that off.
+\item \textbf{Fertilizer.} Date, nitrogen, chloride and BOD in kg per hectare, the days over which it is released, and the depth. Give the part of the nitrogen that turns into nitrate. Needs a run with water quality.
+\item \textbf{Harvest.} Date, the share of the nitrogen in the plants that is taken away, the share left as residue, the plant cover that remains, and the days in which it grows back.
+\end{itemize}
+A date such as \cd{04-20} means every year, and \cd{2025-04-20} only once.
+\begin{figure}[H]\centering\includegraphics[width=.62\textwidth]{figures/guide_manage.png}\caption{Window 10, the page of the land, with corn on the cultivated land.}\end{figure}
+
+\subsection{Crops}\label{sec:crops}
+The pick list holds 103 crops of the plant database of SWAT+ (Bieger and others, 2017), in \cd{tools/plants/}\allowbreak\cd{swatplus\_plants.plt}. A crop replaces the plants of the area. You can change each number, and only your changes are saved.
+\begin{table}[H]\centering\small\begin{tabular}{l>{\raggedright\arraybackslash}p{4.3in}}\toprule Property&Where it comes from\\\midrule
+Rooting depth, leaf area&SWAT+\\
+Leaf area through the season&The heat units of SWAT+, with the temperatures of the run\\
+Demand at full growth&Basal crop coefficient for mid-season of FAO-56, table 17 (Allen and others, 1998). Crops that are not in it: 1, or a third of the leaf area index if that is less, as in SWAT\\
+Demand through the season&In proportion to the leaf area index, up to 3\\
+Evaporation from the soil&$e^{-0.65\,LAI}$ of the reference\\
+Water on the leaves&0.2 mm for each unit of leaf area index (Dickinson, 1984)\\
+Planting and harvest&\textbf{General assumptions.} Put in your own dates\\\bottomrule\end{tabular}\end{table}
+Lasting crops such as alfalfa have no dates. They are taken as established, and cuts of hay are not in their growth. The end of a crop does not remove nitrogen: add a line under \textit{Harvest} for that. A crop needs a run with vegetation.
+
+\subsection{More in the notebook}\label{sec:more}
+Section 14 of the notebook runs the same scenarios. \cd{WEATHER\_SCENARIO} in its first cell holds the weather, and \cd{SCENARIO} and \cd{AREAS} in section 14 the land. An area there can also hold:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \cd{wastewater}: water that arrives every day. A pond keeps it out of season, on days with more than 6 mm of rain and the day after, on days at or below 0 $^\circ$C, and once the yearly limit of nitrogen is reached. The log tells how large the pond must be. Rain on the pond and evaporation from it are not counted.
+\item \cd{biosolids}: plant-available nitrogen from the dry matter and its nitrate, ammonium and organic nitrogen. The rate is cut to your limit, and a wet day moves the date to the next dry one within 14 days. The share of organic nitrogen that becomes available in the first year is .2 at first, for anaerobically digested solids (U.S. Environmental Protection Agency, 1995). What it gives in later years is not counted.
+\item \cd{cover\_to}: another kind of land cover, with its roots, demand, roughness, leaf storage and loads. Not together with a crop.
+\item \cd{cover\_crop}: green plants in the off season. At the end, 80 percent of the nitrogen in them stays on the field.
+\item \cd{tillage}: Manning's $n$ of .06 for conventional and .17 for reduced or no tillage (U.S. Department of Agriculture, 1986), and 5 percent less evaporation from the soil for each 10 percent of the ground under residue (FAO-56). The conductivity of the topsoil changes only if you give a factor, since studies disagree on it.
+\end{itemize}
+Biosolids, like fertilizer, need a run with water quality. The starting values are general ones: use those of your permit, laboratory and fields. All items and their defaults are at the top of \cd{tools/vs3dt\_scenario.py}.
+
+\subsection{Results}
+\cd{scenarios/comparison.csv} and \cd{comparison.png} show the run and its scenarios side by side: irrigation, evapotranspiration, recharge, streamflow and low flow; mean concentration and yearly load of the streams; nitrogen given, taken up, harvested, denitrified and leached. @MANAGE@
+
+\subsection{What is assumed}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Amounts that you enter are used as they are. They do not depend on the rain, the crop or the moisture of the soil, and water that the soil cannot take runs off. With computed crop demand, 80 percent of the rain of a week counts against the demand.
+\item After a harvest, half of the demand that the plants no longer have goes to the bare soil.
+\item Given fertilizer takes the place of the nitrogen and chloride that the land cover adds in that area. BOD of the land stays.
+\item Crops do not grow better or worse with more or less nitrogen. The leaves of a crop from the pick list follow the heat units alone. This is not a crop model, and it gives no yields.
+\item Water in the top cell of a stream column mixes with the stream. On a coarse grid many fields share a column with a stream, and what they receive then reaches the stream too easily, also the loads of the land cover. The log tells you when this is more than 30 percent of an area. Use small cells along the streams for results on water quality.
+\item A run of a few years shows the change in the soil and in shallow paths. Groundwater that is decades old answers later than the run lasts.
+\end{itemize}
+In a script:
+\begin{lstlisting}[language=Python]
+import vs3dt_manage as vm
+corn = dict(name="Corn", classes=[82], irrigation=dict(basis="annual", unit="inches", amount=8.),
+            fertilizer=[dict(date="04-20", n_kg_ha=100., days=10.)],
+            harvest=[dict(date="09-20", take=.6, residue=.3)])
+vm.run("runs/my_area", "corn_irrigated", [corn]); vm.compare("runs/my_area")
+\end{lstlisting}
+With other weather, a crop from the pick list, or the items of section \ref{sec:more}:
+\begin{lstlisting}[language=Python]
+import vs3dt_scenario as vx, vs3dt_crops as vc
+vc.show()                                                       # the pick list
+corn = dict(name="corn", plant="04-10", harvest="09-01")
+field = dict(name="Corn", classes=[82], crop=corn)
+wet = dict(wet_year=dict(percent=80, years=30, data="monthly", steady_days=1000))
+vx.run("runs/my_area", "wet_corn", [field], wet)
+vx.months("runs/my_area", "wet_corn")
+vx.run("runs/my_area", "dry_corn", [field], dict(rain=.8, warmer_c=2.))
+vx.compare("runs/my_area")
+\end{lstlisting}
+

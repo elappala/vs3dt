@@ -1,0 +1,42 @@
+\section{Comparison with ParFlow and MODFLOW 6}
+\subsection{The problem}
+A coastal plain watershed of about 16 km$^2$ in North Carolina was run in VS3DT, ParFlow 3.13 and a research version of MODFLOW 6 (6.5.0.dev0) that solves Richards' equation. The model has 6,466 columns of 50 by 50 m and 8 layers, 51,728 cells in all. Terrain, stream beds, POLARIS soils and fitted conductivities come from an earlier MODFLOW 6 model of the site. The site data are not part of this package.
+
+These things were made the same in all three programs:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item cells, layers that follow the land surface, soil curves, conductivities, and closed sides and base;
+\item starting heads, from 20 years of recharge at 0.15 mm/day in VS3DT;
+\item daily net rain from October 1 to November 30, 2026: rain less potential evapotranspiration, never below zero;
+\item two-hour time steps, upstream relative conductivity and harmonic-mean conductivity;
+\item a land surface that lets water out when the pressure at the centre of the top layer passes zero.
+\end{itemize}
+Streams were not modeled as channels, because the three programs treat them differently. Stream cells sit at the level of the stream bed and take in groundwater as a seepage surface. Water that leaves is not routed. So this compares the solution of Richards' equation. It is not a prediction of the water levels there: without evapotranspiration from the ground the model ends too wet, with the water table near the surface under most of the watershed.
+
+ParFlow used its \cd{SeepageFace} boundary, and MODFLOW 6 used drains with the same conductance.
+
+\subsection{Heads and water balance}
+@TABLES@
+VS3DT and ParFlow agree to less than a millimetre, and each agrees with MODFLOW 6 to about 4 mm. The larger differences from MODFLOW 6, up to 0.64 m, are where the water table has just reached the centre of a layer. MODFLOW 6 then holds that cell at a pressure head of zero for a time, while VS3DT and ParFlow both let it rise. In 267 of the 6,466 columns this made a difference of more than 5 cm at some time. Tighter closure in MODFLOW 6 cut its largest balance error from 0.13 to 0.012 percent but did not change this. The cause was not found. The balance errors are not defined alike: VS3DT and ParFlow are for the whole run, and MODFLOW 6 is the worst single step.
+
+Close agreement was expected, because the three programs were given nearly the same discrete equations. It shows that VS3DT solves them correctly on a real watershed. It does not show that the equations, the 50 m cells or the soils are right.
+\begin{figure}[H]\centering\includegraphics[width=.85\textwidth]{../comparison/figures/watershed_flows.png}\caption{Net rain, outflow and stored water. The three lines lie on top of each other.}\end{figure}
+
+\subsection{Effect of solver and number of processes}
+VS3DT gives the same heads with 1, 2, 4 and 8 processes, and with 8 threads, to within $2\times10^{-9}$ m. With the ILU and line preconditioners, the heads stay within 0.1 mm of the multigrid run through day 40; by day 61 the largest difference in any cell is 1 cm.
+
+\subsection{Run times}\label{sec:times}
+\begin{figure}[H]\centering\includegraphics[width=.8\textwidth]{../comparison/figures/watershed_times.png}\caption{Time for the 61 days on an Apple M4 (four fast and six efficient cores), one run at a time.}\end{figure}
+With four processes VS3DT took 21 s and ParFlow 73 s. MODFLOW 6, which runs on one core in this version, took 90 s against 57 s for VS3DT on one core. Other programs were open on the computer, so differences of a few seconds mean nothing. Eight processes are no faster than four, because only four cores are fast ones.
+
+These times hold for this problem and these settings. ParFlow used the solver settings of an earlier ParFlow model of the site and MODFLOW 6 nearly those of the earlier MODFLOW 6 model, and neither was tuned further for speed. For this small grid the three VS3DT preconditioners take about the same time. Multigrid should gain on larger grids and with thick, conductive layers, but that was not measured.
+
+\subsection{The same watershed on a Voronoi grid}\label{sec:cpvor}
+The problem was run again on a Voronoi grid of the watershed: @V:columns@ polygons of @V:smallest@ to @V:largest@ m$^2$, small along the streams, in the same 8 layers, or @V:cells@ cells. Rain, time steps, boundaries, soils and fitted conductivities are as above. VS3DT and MODFLOW 6 (DISV grid) started from the same heads. ParFlow takes only rectangular cells and is left out.
+
+@VTABLE@
+The two programs agree as well as they do on the rectangular grid: the RMS difference in pressure head is @V:rms@ mm over all cells and days, and @V:within@ percent of the heads are within 5 cm. The largest differences are again where the water table has just reached the centre of a layer.
+
+The Voronoi and square grids give different answers from the same data: @V:outv@ mm of outflow against @V:outr@ mm. The Voronoi grid has narrower stream cells, its own cell elevations, and its own starting heads from its own spin-up. The test does not show which of these matters most, or which answer is nearer the truth.
+
+\begin{table}[H]\centering\small\caption{Time for the 61 days on the Voronoi grid, one run at a time}\begin{tabular}{lr}\toprule Run&Seconds\\\midrule @VTIMES@\bottomrule\end{tabular}\end{table}
+Heads from 1, 2, 4 and 8 processes and from 8 threads are the same to within @V:same@ m. The ILU run differs by up to @V:ilu@ m in one cell at the end, because it had two time-step cuts that the others did not have.

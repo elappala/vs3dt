@@ -1,0 +1,70 @@
+{
+ "saturation excess, water table 0.5 m": {
+  "parflow_peak": 0.6001604717255525,
+  "parflow_volume_m3": 99.62809623243704,
+  "kinematic": {
+   "peak": 0.6000823333333333,
+   "volume_m3": 99.90102787120264,
+   "rms_percent_of_peak": 0.009127806412401561,
+   "balance_percent": 2.4181061e-10
+  },
+  "diffusive": {
+   "peak": 0.5970859999999999,
+   "volume_m3": 96.14531630487134,
+   "rms_percent_of_peak": 4.372704975080021,
+   "balance_percent": 6.3519474e-08
+  },
+  "rain_m3": 264.0
+ },
+ "saturation excess, water table 1.0 m": {
+  "parflow_peak": 0.15108167665994945,
+  "parflow_volume_m3": 19.5345717858703,
+  "kinematic": {
+   "peak": 0.15086733333333333,
+   "volume_m3": 19.577370614708467,
+   "rms_percent_of_peak": 0.09694874141578513,
+   "balance_percent": 3.536565e-11
+  },
+  "diffusive": {
+   "peak": 0.15086963333333334,
+   "volume_m3": 19.57695772259884,
+   "rms_percent_of_peak": 0.09829989362018941,
+   "balance_percent": 9.4172438e-08
+  },
+  "rain_m3": 264.0
+ },
+ "infiltration excess, water table 1.0 m": {
+  "parflow_peak": 0.4481601337272763,
+  "parflow_volume_m3": 70.99969889768967,
+  "kinematic": {
+   "peak": 0.44846033333333335,
+   "volume_m3": 71.17662192058404,
+   "rms_percent_of_peak": 0.02355742118175885,
+   "balance_percent": 9.4252417e-10
+  },
+  "diffusive": {
+   "peak": 0.44812166666666664,
+   "volume_m3": 69.83003296037352,
+   "rms_percent_of_peak": 2.384856193170212,
+   "balance_percent": 2.4577889e-09
+  },
+  "rain_m3": 264.0
+ },
+ "tilted V catchment": {
+  "parflow_peak": 4.859701885611878,
+  "parflow_volume_m3": 25361.972646935472,
+  "kinematic": {
+   "peak": 4.859897222222222,
+   "volume_m3": 25396.80108928041,
+   "rms_percent_of_peak": 0.7208183878089929,
+   "balance_percent": 3.3007079e-09
+  },
+  "diffusive": {
+   "peak": 4.859872222222222,
+   "volume_m3": 25394.59197114658,
+   "rms_percent_of_peak": 0.7957244131678942,
+   "balance_percent": 1.427657e-09
+  },
+  "rain_m3": 26244.0
+ }
+}

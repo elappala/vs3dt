@@ -1,0 +1,14 @@
+\subsection{Example: Little Pee Dee River}
+The analysis started from the calibrated model with 2,576 columns and used 26 draws. Three did not finish: two failed to converge, and one was stopped by hand because its time steps had become tiny. The results are from the other 23, so they may be slightly one-sided. With 23 draws, rank correlations between about $-0.4$ and $0.4$ may be chance.
+
+\begin{table}[H]\centering\small\caption{Water balance of 2024 and 2025, mm a year}\begin{tabular}{lrrrr}\toprule &Calibrated&5 \%&Median of the draws&95 \%\\\midrule
+Rain&1,264&&&\\ Evapotranspiration&936&932&939&940\\ Streamflow&301&295&321&337\\ Recharge, net&273&299&406&513\\ Gain in storage&35&0&14&40\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/uncertainty_dillon.png}\caption{Bands of the flow at Dillon, the range of the water balance, and the influence of each input.}\end{figure}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Yearly streamflow is little affected} by soils and rocks: the band is 295 to 337 mm. The factor of evapotranspiration, which was not varied here, matters far more.
+\item \textbf{The conductivity of the rock decides the timing.} Its rank correlation is $-0.91$ with peak flow, 0.65 with low flow and 0.83 with the fit. It is also the least known input.
+\item \textbf{Two of the 23 draws fit the gauge} (KGE of 0.69 or more). Both have rock near the upper end of its range, 0.7 and 0.9 standard deviations above the mean. This agrees with the calibration. One of them reaches a KGE of 0.93, more than the calibrated model with 0.89, so the calibrated set is a good one and not the only or the best one.
+\item \textbf{Recharge is uncertain.} The draws give 299 to 513 mm, and the calibrated model, with 273 mm, lies below that band. Most draws have less conductive rock than the calibrated model and do not fit the river. Don't take recharge from this model without other evidence.
+\item \textbf{The bands do not explain the misfit.} Only 25 percent of the measured days lie inside the band. On 52 percent the river carried more than the band, two thirds of them days with less than the median flow. That error comes from what was not varied. The size of the cells is a likely part of it, since the finer grid gave better low flows.
+\end{itemize}

@@ -1,0 +1,10 @@
+&simulation  title='Check of the installation', lunit='m', tunit='d', gnx=12, gny=12, nz=50, tmax=1.0 /
+&grid        dx=12*1., dy=12*1., dz=0.02 /
+&soil        function='vg', nmat=1 /
+&material    kx=1.06, por=0.41, thr=0.065, alpha=7.5, n=1.89 /
+&initial     kind='head', value=-1.0 /
+&output      tout=0.25, 0.5 /
+&period      tper=1.0, dt0=1e-4, dtmax=0.02 /
+FLUX  1 6  1 12  1 1    0.05
+DRAIN 1 12  1 12  50 50  0
+END
